@@ -1,0 +1,12 @@
+.source-button { position: fixed; left: 100px; bottom: 10px; z-index: 30; font: 500 14px/1 var(--font); padding: 7px 10px; border: 0; background: var(--plane); color: #1a1a19; cursor: pointer; }
+.source-button:hover, .source-button:focus-visible { background: var(--accent); }
+.source-viewer { width: min(1000px, 92vw); height: 80vh; margin: auto; padding: 0; border: 0; background: #1a1a19; color: #f1f1ec; }
+.source-viewer[open] { display: flex; flex-direction: column; }
+.source-viewer::backdrop { background: rgb(0 0 0 / 0.55); }
+.source-viewer header { display: flex; gap: 10px; align-items: center; padding: 14px 18px; font: 16px var(--font); }
+.source-viewer header strong { margin-right: auto; }
+.source-viewer button { font: 500 15px var(--font); border: 0; padding: 9px 16px; background: #3a3a37; color: #fff; cursor: pointer; }
+.source-viewer button[data-copy] { background: var(--accent); color: var(--on-accent); }
+.source-viewer pre { flex: 1; overflow: auto; margin: 0; padding: 6px 18px 24px; font: 15px/1.55 var(--mono); tab-size: 2; }
+.reveal-print .source-button, .print-pdf .source-button, .reveal-scroll .source-button { display: none; }
+@media print { .source-button, .source-viewer { display: none !important; } }

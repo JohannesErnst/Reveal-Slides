@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide reference</title>
+  <meta name="description" content="Every layout, table, chart and animation in this template, ready to copy.">
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/source-viewer.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ==================== OPENING ==================== -->
+
+<section id="title">
+  <img class="bleed-right" src="assets/tower.svg" alt="">
+  <div class="half-left bottom">
+    <h1>Slide reference</h1>
+    <p class="lead" style="margin-top: 28px">Every layout, table, chart and animation in this template, ready to copy.</p>
+    <p class="small" style="margin-top: 28px">Press <kbd>C</kbd> on any slide to copy its HTML, <kbd>Esc</kbd> for an overview.</p>
+  </div>
+  <aside class="notes">Title slide: a picture on one half, text at the bottom of the other. Swap the image in the bleed-right tag.</aside>
+</section>
+
+<section id="contents">
+  <h2>Contents</h2>
+  <ul class="contents">
+    <li><a href="#/layouts">Layouts</a><span>Columns, pictures, quotes, big numbers</span></li>
+    <li><a href="#/text">Text</a><span>Type sizes, lists, emphasis, Markdown</span></li>
+    <li><a href="#/tables">Tables</a><span>Plain, highlighted, matrix, bars in cells</span></li>
+    <li><a href="#/charts">Charts</a><span>Bars, lines, stacks, doughnuts</span></li>
+    <li><a href="#/diagrams">Diagrams</a><span>Timeline, process, plan, drawings</span></li>
+    <li><a href="#/fragments">Step by step</a><span>Revealing, swapping and marking content</span></li>
+    <li><a href="#/motion">Motion</a><span>Auto-animate and slide transitions</span></li>
+    <li><a href="#/code">Code and maths</a><span>Line highlights, formulas</span></li>
+    <li><a href="#/backgrounds">Backgrounds and media</a><span>Colour, picture, video, live page</span></li>
+    <li><a href="#/presenting">Presenting</a><span>Notes, shortcuts, PDF</span></li>
+  </ul>
+  <aside class="notes">Links use the id of the target slide: href="#/layouts".</aside>
+</section>
+
+<!-- ==================== LAYOUTS ==================== -->
+
+<section>
+  <section id="layouts" data-background-color="#ffe600">
+    <h1 class="bottom">Layouts</h1>
+    <p class="lead" style="margin-top: 24px">Section divider: one word on a full field of the accent colour.</p>
+    <aside class="notes">Each topic in this deck is a vertical stack. Press down to go through it, right to skip to the next topic.</aside>
+  </section>
+
+  <section>
+    <h2>Heading and text</h2>
+    <p class="lead">The default slide. A lead paragraph carries the point in one or two sentences.</p>
+    <p style="margin-top: 28px">Normal text follows below it. Lines stop at a comfortable reading length even though the slide is wider, so you can leave the right side empty without it looking unfinished.</p>
+  </section>
+
+  <section>
+    <h2>Two equal columns</h2>
+    <div class="cols">
+      <div class="rule">
+        <h3>First idea</h3>
+        <p>Use this when both sides weigh the same: two options, two teams, a problem and its answer.</p>
+      </div>
+      <div class="rule">
+        <h3>Second idea</h3>
+        <p>The rule above each column ties the heading to its text without drawing a box around it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wide and narrow column</h2>
+    <div class="cols wide-left fill">
+      <figure>
+        <img src="assets/city.svg" alt="Drawing of a city block with one yellow tower">
+        <figcaption>class="cols wide-left". Use wide-right for the mirror image.</figcaption>
+      </figure>
+      <div>
+        <h3>What to notice</h3>
+        <ul>
+          <li>The picture gets two thirds</li>
+          <li>The comment gets one third</li>
+          <li>Both fill the slide height</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three columns</h2>
+    <div class="cols three">
+      <div class="rule"><h3>Plan</h3><p>Agree what the talk has to change in the listener’s mind.</p></div>
+      <div class="rule"><h3>Draft</h3><p>Write one sentence per slide before choosing any layout.</p></div>
+      <div class="rule"><h3>Cut</h3><p>Remove every slide whose sentence nobody would miss.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Two by two</h2>
+    <div class="grid-2x2 fill">
+      <div class="accent"><h3>Do now</h3><p>High value, little effort</p></div>
+      <div class="plane"><h3>Plan</h3><p>High value, much effort</p></div>
+      <div class="plane"><h3>Fit in</h3><p>Low value, little effort</p></div>
+      <div class="plane"><h3>Drop</h3><p>Low value, much effort</p></div>
+    </div>
+  </section>
+
+  <section>
+    <img class="bleed-left" src="assets/stairs.svg" alt="Drawing of a staircase with one yellow step">
+    <div class="half-right center">
+      <h2>Picture on one half</h2>
+      <p>The image runs to the edges and is cropped to fit. Use <code>bleed-left</code> or <code>bleed-right</code> on the image and the opposite half for the text.</p>
+    </div>
+  </section>
+
+  <section data-background-image="assets/city.svg">
+    <div class="panel bottom">
+      <h2>Picture behind the slide</h2>
+      <p>A panel keeps the text readable on any photo.</p>
+    </div>
+    <aside class="notes">data-background-image fills the whole window, also on screens that are not 16:9.</aside>
+  </section>
+
+  <section>
+    <h2>Picture gallery</h2>
+    <div class="cols three fill">
+      <figure><img src="assets/city.svg" data-preview-image alt="City"><figcaption>Click to enlarge</figcaption></figure>
+      <figure><img src="assets/tower.svg" data-preview-image alt="Tower"><figcaption>Any number of columns</figcaption></figure>
+      <figure><img src="assets/stairs.svg" data-preview-image alt="Stairs"><figcaption>Images crop to equal size</figcaption></figure>
+    </div>
+    <aside class="notes">data-preview-image opens the picture in reveal.js's lightbox. Escape closes it.</aside>
+  </section>
+
+  <section>
+    <div class="center">
+      <div class="big-number"><span data-count="1240">1,240</span></div>
+      <p class="lead" style="margin-top: 32px">One number and what it means. It counts up when the slide appears.</p>
+      <p class="source">Example data</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key figures in a row</h2>
+    <div class="cols four center">
+      <div class="rule"><div class="stat"><span data-count="86">86</span>%</div><p>finished on time</p></div>
+      <div class="rule"><div class="stat"><span data-count="412">412</span></div><p>people reached</p></div>
+      <div class="rule"><div class="stat">3.4×</div><p>faster than before</p></div>
+      <div class="rule"><div class="stat"><mark>€18k</mark></div><p>saved each month</p></div>
+    </div>
+    <p class="source">Example data. Mark at most one figure.</p>
+  </section>
+
+  <section class="dark" data-background-color="#1a1a19">
+    <div class="center">
+      <blockquote>A quotation gets the whole slide, large, with nothing else competing for attention.</blockquote>
+      <p class="muted" style="margin-top: 36px">Name of the speaker, where they said it</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before and after</h2>
+    <div class="cols fill" style="gap: 0">
+      <div class="plane">
+        <h3>Before</h3>
+        <ul>
+          <li>Five tools for one report</li>
+          <li>Numbers copied by hand</li>
+          <li>Two days until it is ready</li>
+        </ul>
+      </div>
+      <div class="accent">
+        <h3>After</h3>
+        <ul>
+          <li>One shared source</li>
+          <li>Numbers update themselves</li>
+          <li>Ready the same morning</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div><h2 class="r-fit-text">Fit one line to the full width</h2></div>
+    <p class="lead bottom">Add <code>r-fit-text</code> to a heading inside its own div and reveal.js picks the largest size that fits.</p>
+  </section>
+</section>
+
+<!-- ==================== TEXT ==================== -->
+
+<section>
+  <section id="text" data-background-color="#ffe600">
+    <h1 class="bottom">Text</h1>
+    <p class="lead" style="margin-top: 24px">Sizes, lists and emphasis.</p>
+  </section>
+
+  <section>
+    <h2>Type sizes</h2>
+    <h1>Heading 1</h1>
+    <h2 style="margin: 18px 0">Heading 2, the slide title</h2>
+    <h3>Heading 3, for columns and groups</h3>
+    <p class="lead">Lead paragraph, class="lead"</p>
+    <p>Body text, the default</p>
+    <p class="small">Small print for captions and sources, class="small"</p>
+  </section>
+
+  <section>
+    <h2>Lists</h2>
+    <div class="cols three">
+      <div>
+        <h3>Bullets</h3>
+        <ul>
+          <li>Short lines</li>
+          <li>Same grammar in each
+            <ul><li>One level of nesting</li></ul>
+          </li>
+          <li>Five at most</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Numbers</h3>
+        <ol>
+          <li>For real sequences</li>
+          <li>Or to refer back to</li>
+          <li>Never as decoration</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Checks</h3>
+        <ul class="checks">
+          <li>Things that are done</li>
+          <li>Requirements met</li>
+          <li>class="checks"</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Emphasis</h2>
+    <p class="lead">Use <strong>bold</strong> for terms, <em>italics</em> for stress, and <mark>the marker</mark> for the one phrase people should remember.</p>
+    <p class="lead" style="margin-top: 28px">There is also <code>inline code</code>, a <kbd>Key</kbd>, a <a href="https://revealjs.com" target="_blank" rel="noopener">link</a> and a footnote.<sup>1</sup></p>
+    <p class="small bottom"><sup>1</sup> Footnotes sit at the bottom: class="small bottom".</p>
+  </section>
+
+  <section>
+    <h2>Callout</h2>
+    <p>Normal text explains the background. The yellow field below holds the decision, warning or request.</p>
+    <div class="accent" style="margin-top: 36px">
+      <h3>We need a decision by Friday</h3>
+      <p>One callout per slide. Use <code>class="plane"</code> for a quieter grey version.</p>
+    </div>
+  </section>
+
+  <section data-markdown>
+    <textarea data-template>
+## Slide written in Markdown
+
+Handy for text-heavy slides. Everything between the `textarea` tags is Markdown:
+
+- **bold**, *italics*, `code` and [links](https://revealjs.com/markdown/)
+- lists and tables
+
+| Syntax | Result |
+| --- | --- |
+| `## Title` | Slide title |
+| `Note:` | Speaker notes |
+
+Note: Text after "Note:" goes to the speaker notes.
+    </textarea>
+  </section>
+</section>
+
+<!-- ==================== TABLES ==================== -->
+
+<section>
+  <section id="tables" data-background-color="#ffe600">
+    <h1 class="bottom">Tables</h1>
+    <p class="lead" style="margin-top: 24px">All sample figures are invented.</p>
+  </section>
+
+  <section>
+    <h2>Plain table with a total</h2>
+    <table>
+      <thead><tr><th>Region</th><th class="num">Visitors</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead>
+      <tbody>
+        <tr><th>North</th><td class="num">12,400</td><td class="num">620</td><td class="num">€ 31,000</td></tr>
+        <tr><th>South</th><td class="num">9,800</td><td class="num">588</td><td class="num">€ 27,600</td></tr>
+        <tr><th>East</th><td class="num">7,100</td><td class="num">284</td><td class="num">€ 14,900</td></tr>
+        <tr><th>West</th><td class="num">15,300</td><td class="num">918</td><td class="num">€ 45,200</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td class="num">44,600</td><td class="num">2,410</td><td class="num">€ 118,700</td></tr></tfoot>
+    </table>
+    <p class="source bottom">Numbers align right with class="num".</p>
+  </section>
+
+  <section>
+    <h2>One row stands out</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Set-up</th><th class="num">Cost per year</th><th class="num">Time to launch</th></tr></thead>
+      <tbody>
+        <tr><th>Build it ourselves</th><td>Own team</td><td class="num">€ 90,000</td><td class="num">9 months</td></tr>
+        <tr class="hit"><th>Adapt open source</th><td>Own team, small partner</td><td class="num">€ 35,000</td><td class="num">3 months</td></tr>
+        <tr><th>Buy a licence</th><td>Vendor</td><td class="num">€ 60,000</td><td class="num">2 months</td></tr>
+      </tbody>
+    </table>
+    <p class="source bottom">Put class="hit" on a row or on single cells.</p>
+  </section>
+
+  <section>
+    <h2>Comparison matrix</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Basic</th><th class="hit">Team</th><th>Company</th></tr></thead>
+      <tbody>
+        <tr><th>Shared projects</th><td class="muted">No</td><td class="hit">Yes</td><td>Yes</td></tr>
+        <tr><th>Storage</th><td>5 GB</td><td class="hit">100 GB</td><td>1 TB</td></tr>
+        <tr><th>Single sign-on</th><td class="muted">No</td><td class="hit">Optional</td><td>Yes</td></tr>
+        <tr><th>Support</th><td>Forum</td><td class="hit">E-mail</td><td>Phone</td></tr>
+      </tbody>
+    </table>
+    <p class="source bottom">The recommended column is marked cell by cell.</p>
+  </section>
+
+  <section>
+    <h2>Bars inside the table</h2>
+    <table>
+      <thead><tr><th style="width: 24%">Channel</th><th>Share of sign-ups</th><th class="num" style="width: 12%">Share</th></tr></thead>
+      <tbody>
+        <tr class="hit"><th>Recommendations</th><td><span class="bar" style="--v: 84"></span></td><td class="num">42 %</td></tr>
+        <tr><th>Search</th><td><span class="bar" style="--v: 54"></span></td><td class="num">27 %</td></tr>
+        <tr><th>Events</th><td><span class="bar" style="--v: 38"></span></td><td class="num">19 %</td></tr>
+        <tr><th>Advertising</th><td><span class="bar" style="--v: 24"></span></td><td class="num">12 %</td></tr>
+      </tbody>
+    </table>
+    <p class="source bottom">Bar length is --v in percent of the cell. Here 50 % share would fill it.</p>
+  </section>
+
+  <section>
+    <h2>Rows appear one at a time</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>Result</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><th>Research</th><td>Twelve interviews, one page of findings</td><td>Design</td></tr>
+        <tr class="fragment"><th>Prototype</th><td>Clickable draft, tested with five people</td><td>Design, engineering</td></tr>
+        <tr class="fragment"><th>Pilot</th><td>One region live for four weeks</td><td>Operations</td></tr>
+        <tr class="fragment"><th>Launch</th><td>All regions, old system switched off</td><td>Everyone</td></tr>
+      </tbody>
+    </table>
+    <p class="source bottom">Put class="fragment" on the rows.</p>
+  </section>
+
+  <section>
+    <h2>Dense table</h2>
+    <table class="compact zebra">
+      <thead><tr><th>Month</th><th class="num">Jan</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Apr</th><th class="num">May</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Aug</th><th class="num">Sep</th></tr></thead>
+      <tbody>
+        <tr><th>Berlin</th><td class="num">41</td><td class="num">44</td><td class="num">52</td><td class="num">58</td><td class="num">61</td><td class="num">66</td><td class="num">59</td><td class="num">57</td><td class="num">70</td></tr>
+        <tr><th>Hamburg</th><td class="num">33</td><td class="num">31</td><td class="num">38</td><td class="num">40</td><td class="num">47</td><td class="num">49</td><td class="num">45</td><td class="num">44</td><td class="num">52</td></tr>
+        <tr><th>Cologne</th><td class="num">28</td><td class="num">30</td><td class="num">29</td><td class="num">35</td><td class="num">36</td><td class="num">41</td><td class="num">38</td><td class="num">37</td><td class="num">43</td></tr>
+        <tr><th>Munich</th><td class="num">39</td><td class="num">42</td><td class="num">47</td><td class="num">51</td><td class="num">55</td><td class="num">54</td><td class="num">56</td><td class="num">50</td><td class="num hit">78</td></tr>
+        <tr><th>Leipzig</th><td class="num">17</td><td class="num">19</td><td class="num">22</td><td class="num">21</td><td class="num">26</td><td class="num">29</td><td class="num">27</td><td class="num">30</td><td class="num">33</td></tr>
+        <tr><th>Stuttgart</th><td class="num">24</td><td class="num">23</td><td class="num">27</td><td class="num">31</td><td class="num">30</td><td class="num">34</td><td class="num">32</td><td class="num">31</td><td class="num">37</td></tr>
+        <tr><th>Dresden</th><td class="num">14</td><td class="num">16</td><td class="num">15</td><td class="num">19</td><td class="num">22</td><td class="num">23</td><td class="num">21</td><td class="num">24</td><td class="num">26</td></tr>
+        <tr><th>Bremen</th><td class="num">11</td><td class="num">12</td><td class="num">14</td><td class="num">13</td><td class="num">17</td><td class="num">18</td><td class="num">16</td><td class="num">17</td><td class="num">20</td></tr>
+      </tbody>
+    </table>
+    <p class="source bottom">class="compact zebra". Example data, one marked cell.</p>
+  </section>
+</section>
+
+<!-- ==================== CHARTS ==================== -->
+
+<section>
+  <section id="charts" data-background-color="#ffe600">
+    <h1 class="bottom">Charts</h1>
+    <p class="lead" style="margin-top: 24px">Each chart is drawn from an ordinary HTML table. Change the table and the chart follows.</p>
+  </section>
+
+  <section>
+    <h2>September was the strongest month</h2>
+    <div class="chart fill" data-chart="bar" data-highlight="9">
+      <table>
+        <tr><th>Month</th><th>Orders</th></tr>
+        <tr><td>Jan</td><td>41</td></tr>
+        <tr><td>Feb</td><td>44</td></tr>
+        <tr><td>Mar</td><td>52</td></tr>
+        <tr><td>Apr</td><td>58</td></tr>
+        <tr><td>May</td><td>61</td></tr>
+        <tr><td>Jun</td><td>66</td></tr>
+        <tr><td>Jul</td><td>59</td></tr>
+        <tr><td>Aug</td><td>57</td></tr>
+        <tr><td>Sep</td><td>70</td></tr>
+      </table>
+    </div>
+    <p class="source">Orders per month, example data. data-chart="bar" data-highlight="9"</p>
+    <aside class="notes">Write the finding as the slide title. data-highlight takes the row number to keep dark.</aside>
+  </section>
+
+  <section>
+    <h2>Horizontal bars suit long labels</h2>
+    <div class="chart fill" data-chart="barh" data-highlight="1" data-unit=" %">
+      <table>
+        <tr><th>Reason</th><th>Share</th></tr>
+        <tr><td>Too little time to prepare</td><td>38</td></tr>
+        <tr><td>Unclear goal of the meeting</td><td>27</td></tr>
+        <tr><td>Too many participants</td><td>21</td></tr>
+        <tr><td>Technical problems</td><td>14</td></tr>
+      </table>
+    </div>
+    <p class="source">Why meetings run over, example data. data-chart="barh" data-unit=" %"</p>
+  </section>
+
+  <section>
+    <h2>Lines show a trend</h2>
+    <div class="chart fill" data-chart="line">
+      <table>
+        <tr><th>Quarter</th><th>App</th><th>Website</th><th>Phone</th></tr>
+        <tr><td>Q1 25</td><td>120</td><td>310</td><td>210</td></tr>
+        <tr><td>Q2 25</td><td>165</td><td>325</td><td>190</td></tr>
+        <tr><td>Q3 25</td><td>230</td><td>318</td><td>172</td></tr>
+        <tr><td>Q4 25</td><td>290</td><td>336</td><td>150</td></tr>
+        <tr><td>Q1 26</td><td>385</td><td>330</td><td>128</td></tr>
+        <tr><td>Q2 26</td><td>470</td><td>342</td><td>110</td></tr>
+      </table>
+    </div>
+    <p class="source">Bookings by channel, example data. data-chart="line"</p>
+  </section>
+
+  <section>
+    <h2>Grouped and stacked bars</h2>
+    <div class="cols fill">
+      <div class="chart" data-chart="bar">
+        <table>
+          <tr><th>Year</th><th>Online</th><th>Shop</th></tr>
+          <tr><td>2023</td><td>40</td><td>90</td></tr>
+          <tr><td>2024</td><td>65</td><td>84</td></tr>
+          <tr><td>2025</td><td>98</td><td>80</td></tr>
+        </table>
+      </div>
+      <div class="chart" data-chart="bar" data-stacked>
+        <table>
+          <tr><th>Year</th><th>Online</th><th>Shop</th></tr>
+          <tr><td>2023</td><td>40</td><td>90</td></tr>
+          <tr><td>2024</td><td>65</td><td>84</td></tr>
+          <tr><td>2025</td><td>98</td><td>80</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="source">Same example data twice. Add data-stacked when the total matters more than the parts.</p>
+  </section>
+
+  <section>
+    <h2>Doughnut for a few parts of a whole</h2>
+    <div class="cols wide-left fill">
+      <div class="chart" data-chart="doughnut" data-unit=" %">
+        <table>
+          <tr><th>Part</th><th>Share</th></tr>
+          <tr><td>Staff, 58 %</td><td>58</td></tr>
+          <tr><td>Rooms, 24 %</td><td>24</td></tr>
+          <tr><td>Travel, 11 %</td><td>11</td></tr>
+          <tr><td>Other, 7 %</td><td>7</td></tr>
+        </table>
+      </div>
+      <div class="center">
+        <h3>Chart beside text</h3>
+        <p>Four parts at most. With more, horizontal bars are easier to compare.</p>
+        <p class="source">Budget, example data</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== DIAGRAMS ==================== -->
+
+<section>
+  <section id="diagrams" data-background-color="#ffe600">
+    <h1 class="bottom">Diagrams</h1>
+    <p class="lead" style="margin-top: 24px">Built with HTML and SVG, so they stay sharp and editable.</p>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <ol class="timeline center">
+      <li><h3>January</h3><p>Interviews and first sketches</p></li>
+      <li><h3>March</h3><p>Prototype tested with users</p></li>
+      <li class="now"><h3>June</h3><p>Pilot in one region, we are here</p></li>
+      <li><h3>September</h3><p>Launch everywhere</p></li>
+    </ol>
+    <p class="source">class="now" marks the current point.</p>
+  </section>
+
+  <section>
+    <h2>Process</h2>
+    <div class="flow center">
+      <div><h3>Collect</h3><p class="small">Gather the raw data</p></div>
+      <div><h3>Check</h3><p class="small">Remove what is wrong</p></div>
+      <div class="now"><h3>Combine</h3><p class="small">Join the sources</p></div>
+      <div><h3>Publish</h3><p class="small">Share the result</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project plan</h2>
+    <div class="gantt center" style="--n: 6">
+      <b>Work</b><b>Jan</b><b>Feb</b><b>Mar</b><b>Apr</b><b>May</b><b>Jun</b>
+      <span>Research</span><i style="--from: 1; --to: 2">12 interviews</i>
+      <span>Design</span><i style="--from: 2; --to: 3">Two rounds</i>
+      <span>Build</span><i class="now" style="--from: 3; --to: 5">Critical path</i>
+      <span>Test</span><i style="--from: 4; --to: 5">Pilot group</i>
+      <span>Launch</span><i style="--from: 6; --to: 6">All</i>
+    </div>
+    <p class="source">--from and --to are column numbers, --n is the number of columns.</p>
+  </section>
+
+  <section>
+    <h2>Drawing that builds up</h2>
+    <svg class="drawing fill" viewBox="0 0 1136 460" role="img" aria-label="Browser, server and database connected by arrows">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1a1a19"/></marker></defs>
+      <g><rect x="0" y="140" width="250" height="150" fill="#e9e9e5"/><text x="28" y="205">Browser</text><text class="sub" x="28" y="235">shows the slides</text></g>
+      <g class="fragment" data-fragment-index="1">
+        <line x1="258" y1="215" x2="432" y2="215" stroke="#1a1a19" stroke-width="3" marker-end="url(#arrow)"/><text class="sub" x="306" y="200">request</text>
+        <rect x="443" y="140" width="250" height="150" fill="#ffe600"/><text x="471" y="205" style="fill: #1a1a19">Server</text><text class="sub" x="471" y="235" style="fill: #1a1a19">decides what to send</text>
+      </g>
+      <g class="fragment" data-fragment-index="2">
+        <line x1="701" y1="215" x2="875" y2="215" stroke="#1a1a19" stroke-width="3" marker-end="url(#arrow)"/><text class="sub" x="762" y="200">query</text>
+        <rect x="886" y="140" width="250" height="150" fill="#e9e9e5"/><text x="914" y="205">Database</text><text class="sub" x="914" y="235">keeps everything</text>
+      </g>
+      <g class="fragment" data-fragment-index="3"><path d="M1011 298V390H125V302" fill="none" stroke="#1a1a19" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/><text class="sub" x="510" y="378">answer</text></g>
+    </svg>
+    <p class="source">SVG groups with class="fragment".</p>
+  </section>
+
+  <section>
+    <h2>Line that draws itself</h2>
+    <svg class="drawing fill" viewBox="0 0 1136 440" role="img" aria-label="Curve rising slowly, then steeply">
+      <path d="M40 400H1110M40 400V20" fill="none" stroke="#1a1a19" stroke-width="3"/>
+      <path class="draw" pathLength="1" d="M40 380C400 370 560 350 700 240S960 60 1100 40" fill="none" stroke="#1a1a19" stroke-width="8"/>
+      <g class="fragment"><circle cx="700" cy="240" r="16" fill="#ffe600" stroke="#1a1a19" stroke-width="4"/><text x="735" y="262">This is where it takes off</text></g>
+      <text class="sub" x="1110" y="430" text-anchor="end">time</text>
+    </svg>
+    <p class="source">class="draw" and pathLength="1" on any SVG shape.</p>
+  </section>
+</section>
+
+<!-- ==================== FRAGMENTS ==================== -->
+
+<section>
+  <section id="fragments" data-background-color="#ffe600">
+    <h1 class="bottom">Step by step</h1>
+    <p class="lead" style="margin-top: 24px">Fragments appear, change or leave with each press of the arrow key.</p>
+  </section>
+
+  <section>
+    <h2>Appearing</h2>
+    <div class="cols">
+      <ul class="plain">
+        <li class="fragment">fragment</li>
+        <li class="fragment fade-up">fade-up</li>
+        <li class="fragment fade-left">fade-left</li>
+        <li class="fragment rise">rise (from this theme)</li>
+        <li class="fragment wipe">wipe (from this theme)</li>
+      </ul>
+      <ul class="plain">
+        <li class="fragment fade-in-then-out">fade-in-then-out</li>
+        <li class="fragment fade-in-then-semi-out">fade-in-then-semi-out</li>
+        <li class="fragment fade-out">fade-out</li>
+        <li class="fragment semi-fade-out">semi-fade-out</li>
+      </ul>
+    </div>
+    <p class="source bottom">Each line shows the effect named in it: class="fragment fade-up".</p>
+  </section>
+
+  <section>
+    <h2>Changing</h2>
+    <ul class="plain lead">
+      <li><span class="fragment mark">mark runs the marker over a phrase</span></li>
+      <li><span class="fragment strike">strike crosses it out</span></li>
+      <li><span class="fragment highlight-red">highlight-red changes the colour</span></li>
+      <li><span class="fragment highlight-current-blue">highlight-current-blue, only for this step</span></li>
+      <li><span class="fragment grow" style="display: inline-block; transform-origin: left">grow makes it larger</span></li>
+      <li><span class="fragment shrink" style="display: inline-block; transform-origin: left">shrink makes it smaller</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Order and nesting</h2>
+    <div class="cols three">
+      <div class="plane fragment" data-fragment-index="2"><h3>Second</h3><p>data-fragment-index="2"</p></div>
+      <div class="accent fragment" data-fragment-index="1"><h3>First</h3><p>data-fragment-index="1"</p></div>
+      <div class="plane fragment" data-fragment-index="2"><h3>Second too</h3><p>Same number, same moment</p></div>
+    </div>
+    <p style="margin-top: 40px"><span class="fragment fade-in" data-fragment-index="3"><span class="fragment highlight-red" data-fragment-index="4">Nest two fragments to appear first and change colour next.</span></span></p>
+  </section>
+
+  <section>
+    <h2>Pictures that replace each other</h2>
+    <div class="r-stack fill">
+      <figure class="fragment fade-out" data-fragment-index="0"><img src="assets/city.svg" alt="City"><figcaption>First picture</figcaption></figure>
+      <figure class="fragment current-visible" data-fragment-index="0"><img src="assets/tower.svg" alt="Tower"><figcaption>Second picture</figcaption></figure>
+      <figure class="fragment"><img src="assets/stairs.svg" alt="Stairs"><figcaption>Third picture, class="r-stack"</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== MOTION ==================== -->
+
+<section>
+  <section id="motion" data-background-color="#ffe600">
+    <h1 class="bottom">Motion</h1>
+    <p class="lead" style="margin-top: 24px">Auto-animate moves matching elements from one slide to the next.</p>
+  </section>
+
+  <section data-auto-animate>
+    <h2>A shape becomes a layout</h2>
+    <div class="center" style="display: flex; gap: 24px; justify-content: center">
+      <div data-id="a" style="width: 120px; height: 120px; background: #1a1a19"></div>
+      <div data-id="b" style="width: 120px; height: 120px; background: #ffe600"></div>
+      <div data-id="c" style="width: 120px; height: 120px; background: #c9c9c3"></div>
+    </div>
+    <aside class="notes">Put data-auto-animate on both slides and give matching elements the same data-id.</aside>
+  </section>
+
+  <section data-auto-animate>
+    <h2>A shape becomes a layout</h2>
+    <div class="fill" style="display: flex; gap: 24px; align-items: flex-end">
+      <div data-id="a" style="width: 360px; height: 200px; background: #1a1a19"></div>
+      <div data-id="b" style="width: 360px; height: 480px; background: #ffe600"></div>
+      <div data-id="c" style="width: 360px; height: 320px; background: #c9c9c3"></div>
+    </div>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="list" data-auto-animate-restart>
+    <h2>Lists reorder</h2>
+    <ol class="lead">
+      <li data-id="l1">Write the slides</li>
+      <li data-id="l2">Choose the message</li>
+      <li data-id="l3">Rehearse aloud</li>
+    </ol>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="list">
+    <h2>Lists reorder</h2>
+    <ol class="lead">
+      <li data-id="l2"><mark>Choose the message</mark></li>
+      <li data-id="l1">Write the slides</li>
+      <li data-id="l3">Rehearse aloud</li>
+      <li>Cut a third of it</li>
+    </ol>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="zoom" data-auto-animate-restart>
+    <h2>From overview to detail</h2>
+    <div class="cols three center">
+      <div data-id="z1" class="plane"><h3>Reach</h3></div>
+      <div data-id="z2" class="accent"><h3>Trust</h3></div>
+      <div data-id="z3" class="plane"><h3>Growth</h3></div>
+    </div>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="zoom">
+    <div data-id="z2" class="accent fill">
+      <h3>Trust</h3>
+      <p class="lead">The middle card grew to fill the slide, and there is room for the detail. Go back one slide to shrink it again.</p>
+    </div>
+  </section>
+
+  <section data-transition="slide"><h2>Transition: slide</h2><p class="lead">The default in this template.</p></section>
+  <section data-transition="fade"><h2>Transition: fade</h2><p class="lead">data-transition="fade" is the calm choice.</p></section>
+  <section data-transition="convex"><h2>Transition: convex</h2><p class="lead">Slides sit on the outside of a drum.</p></section>
+  <section data-transition="concave"><h2>Transition: concave</h2><p class="lead">Slides sit on the inside.</p></section>
+  <section data-transition="zoom"><h2>Transition: zoom</h2><p class="lead">For one dramatic moment.</p></section>
+  <section data-transition="fade-in slide-out" data-transition-speed="slow"><h2>Different in and out</h2><p class="lead">data-transition="fade-in slide-out" data-transition-speed="slow"</p></section>
+</section>
+
+<!-- ==================== CODE ==================== -->
+
+<section>
+  <section id="code" data-background-color="#ffe600">
+    <h1 class="bottom">Code and maths</h1>
+    <p class="lead" style="margin-top: 24px">Highlighted, stepped through and typeset.</p>
+  </section>
+
+  <section>
+    <h2>Step through the lines</h2>
+    <pre><code class="language-python" data-trim data-line-numbers="|1-2|4-7|9">
+from collections import Counter
+import re
+
+def top_words(text, n=3):
+    """Return the n most frequent words."""
+    words = re.findall(r"\w+", text.lower())
+    return Counter(words).most_common(n)
+
+print(top_words("to be or not to be"))
+    </code></pre>
+    <p class="source bottom">data-line-numbers="|1-2|4-7|9" shows all lines first, then three steps.</p>
+  </section>
+
+  <section>
+    <h2>Code beside its result</h2>
+    <div class="cols">
+      <pre class="small-code"><code class="language-html" data-trim data-noescape><script type="text/template">
+<div class="cols">
+  <div class="accent">
+    <h3>Left</h3>
+  </div>
+  <div class="plane">
+    <h3>Right</h3>
+  </div>
+</div>
+      </script></code></pre>
+      <div class="cols" style="gap: 20px">
+        <div class="accent"><h3>Left</h3></div>
+        <div class="plane"><h3>Right</h3></div>
+      </div>
+    </div>
+    <p class="source bottom">Wrap HTML samples in &lt;script type="text/template"&gt; so you do not have to escape them.</p>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="code">
+    <h2>Code that grows</h2>
+    <pre data-id="grow"><code class="language-js" data-trim data-line-numbers>
+const total = items.length;
+    </code></pre>
+  </section>
+
+  <section data-auto-animate data-auto-animate-id="code">
+    <h2>Code that grows</h2>
+    <pre data-id="grow"><code class="language-js" data-trim data-line-numbers>
+const open = items.filter((item) => !item.done);
+const total = items.length;
+
+console.log(`${open.length} of ${total} left`);
+    </code></pre>
+    <p class="source bottom">data-auto-animate on both slides and the same data-id on the pre tags.</p>
+  </section>
+
+  <section>
+    <h2>Formulas</h2>
+    <p>Write LaTeX between <code>\(</code> and <code>\)</code>, as in \(e^{i\pi} + 1 = 0\), or as a block:</p>
+    <div style="font-size: 38px; margin: 36px 0">
+      \[ f(x) = \frac{1}{\sigma\sqrt{2\pi}} \, e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \]
+    </div>
+    <div class="fragment" style="font-size: 38px">
+      \[ \int_{-\infty}^{\infty} f(x)\,dx = 1 \]
+    </div>
+  </section>
+</section>
+
+<!-- ==================== BACKGROUNDS ==================== -->
+
+<section>
+  <section id="backgrounds" data-background-color="#ffe600">
+    <h1 class="bottom">Backgrounds and media</h1>
+    <p class="lead" style="margin-top: 24px">This yellow is data-background-color.</p>
+  </section>
+
+  <section class="dark" data-background-color="#1a1a19">
+    <h2>Dark slide</h2>
+    <p class="lead">Add <code>class="dark"</code> with a dark background and every colour in the theme adapts.</p>
+    <table style="margin-top: 36px">
+      <thead><tr><th>Element</th><th>On dark</th></tr></thead>
+      <tbody><tr><th>Rules</th><td>Lighter grey</td></tr><tr class="hit"><th>Accent</th><td>Unchanged</td></tr></tbody>
+    </table>
+  </section>
+
+  <section data-background-gradient="linear-gradient(to bottom, #fff27a, #ffe600 55%, #d6bf00)">
+    <h2>Gradient</h2>
+    <p class="lead">data-background-gradient takes any CSS gradient.</p>
+  </section>
+
+  <section class="dark" data-background-image="assets/stairs.svg" data-background-opacity="0.35" data-background-color="#1a1a19">
+    <h2 class="bottom">Dimmed picture</h2>
+    <p class="lead">data-background-opacity="0.35" over a dark colour lets text sit straight on the image.</p>
+  </section>
+
+  <section data-background-video="assets/blocks.webm" data-background-video-loop data-background-video-muted>
+    <div class="panel bottom">
+      <h2>Video background</h2>
+      <p>Loops without sound. Keep the file small, because it lives in the repository.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Video in the slide</h2>
+    <video class="fill" src="assets/blocks.webm" controls muted loop playsinline data-autoplay style="align-self: flex-start; background: #bdbdb7"></video>
+    <p class="source" style="margin-top: 12px">data-autoplay starts it when the slide opens and stops it when you leave.</p>
+  </section>
+
+  <section data-background-iframe="demo/blocks.html" data-background-interactive>
+    <div class="panel bottom">
+      <h2>Live page</h2>
+      <p>Move the pointer over the blocks. Any web page that allows embedding can sit here.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== PRESENTING ==================== -->
+
+<section>
+  <section id="presenting" data-background-color="#ffe600">
+    <h1 class="bottom">Presenting</h1>
+    <p class="lead" style="margin-top: 24px">What to know on the day.</p>
+  </section>
+
+  <section>
+    <h2>Keyboard</h2>
+    <div class="cols">
+      <table>
+        <tr><td><kbd>Space</kbd></td><td>Next step</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next topic</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Within a topic</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Overview of all slides</td></tr>
+        <tr><td><kbd>S</kbd></td><td>Speaker view with notes</td></tr>
+      </table>
+      <table>
+        <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Black screen</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Go to a slide number</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></td><td>Search</td></tr>
+        <tr><td><kbd>Alt</kbd> + click</td><td>Zoom in (Ctrl on Linux)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Speaker notes</h2>
+    <p class="lead">Press <kbd>S</kbd> to open a second window with your notes, the next slide and a timer.</p>
+    <pre style="margin-top: 32px"><code class="language-html" data-trim><script type="text/template">
+<aside class="notes">
+  Pause here. Ask who has tried this.
+</aside>
+    </script></code></pre>
+    <aside class="notes">These are the notes for this slide. The audience does not see them.</aside>
+  </section>
+
+  <section data-autoslide="4000">
+    <h2>Slides that advance alone</h2>
+    <p class="lead">This one moves on after four seconds: <code>data-autoslide="4000"</code>.</p>
+    <p>The round button at the bottom pauses it.</p>
+  </section>
+
+  <section>
+    <h2>Save as PDF</h2>
+    <ol class="lead">
+      <li>Open the deck with <code>?view=print</code> after the address, before any #</li>
+      <li>Print from Chrome and choose “Save as PDF”</li>
+      <li>Set margins to none and switch background graphics on</li>
+    </ol>
+    <p class="bottom"><a href="?view=print" target="_blank">Open the print view of this deck</a></p>
+  </section>
+</section>
+
+<section id="end" class="dark" data-background-color="#1a1a19">
+  <h1 class="bottom">Start your own</h1>
+  <p class="lead" style="margin-top: 28px">Run <code>bash scripts/new-presentation.sh my-talk "My talk"</code> to get a new branch with a short starter deck.</p>
+  <p style="margin-top: 20px"><a href="starter.html">See the starter deck</a></p>
+</section>
+
+</div>
+</div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/markdown.js"></script>
+<script src="vendor/reveal/plugin/highlight.js"></script>
+<script src="vendor/reveal/plugin/math.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script src="vendor/reveal/plugin/search.js"></script>
+<script src="vendor/reveal/plugin/zoom.js"></script>
+<script src="vendor/chartjs/chart.umd.min.js"></script>
+<script src="js/source-viewer.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
