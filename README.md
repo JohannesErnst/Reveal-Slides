@@ -2,8 +2,10 @@
 
 Presentations and templates created with [reveal.js](https://revealjs.com). There is nothing to install or build: open `index.html` in a browser.
 
-- **`master`** holds the template and a reference deck with every layout, table, chart and animation.
+- **`main`** holds the template and a reference deck with every layout, table, chart and animation.
 - **Every other branch** is one presentation.
+
+All presentations are available as website via GitHub, listed here: https://johannesernst.github.io/Reveal-Slides/presentations/
 
 ## Website
 
@@ -11,7 +13,7 @@ GitHub Pages publishes all branches together after each push:
 
 | Address | Shows |
 | --- | --- |
-| `/` | Reference deck (`master`) |
+| `/` | Reference deck (`main`) |
 | `/<branch>/` | The presentation on that branch |
 | `/presentations/` | List of all presentations |
 
@@ -32,7 +34,7 @@ Then open the reference deck, press <kbd>C</kbd> on a slide you like, and paste 
 To take over later template changes, run this on the presentation branch. It keeps your own slides:
 
 ```sh
-git merge --no-commit master
+git merge --no-commit main
 git checkout HEAD -- index.html
 git commit -m "Update template"
 ```
