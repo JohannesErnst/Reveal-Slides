@@ -1,877 +1,354 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slide reference</title>
-  <meta name="description" content="Every layout, table, chart and animation in this template, ready to copy.">
+  <title>Die Jagd nach dem Cacciata</title>
+  <meta name="claude:search" content="Interaktive Präsentation auf Deutsch: eine Geschichte zum Mitentscheiden rund um den Weißwein Cacciata Vermentino di Toscana. Das Publikum wählt per Klick, wie die Suche nach der Flasche in der Toskana weitergeht. Mit gezeichneten Szenen, kleinem Quiz und Wein-Steckbrief. Entscheidungsgeschichte, reveal.js.">
   <link rel="stylesheet" href="vendor/reveal/reset.css">
   <link rel="stylesheet" href="vendor/reveal/reveal.css">
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/source-viewer.css">
+  <link rel="stylesheet" href="css/abenteuer.css">
 </head>
 <body>
+<!-- Figuren und Kulissen: einmal gezeichnet, auf den Folien mit <use href="#…"> eingesetzt -->
+<svg class="lager" aria-hidden="true" width="0" height="0">
+  <!-- Kulissen 660 x 720 -->
+  <symbol id="bild-k-huegel" viewBox="0 0 660 720">
+    <rect width="660" height="720" fill="#ffc48a"/><circle cx="470" cy="170" r="78" fill="#fff0b8"/>
+    <rect y="300" width="660" height="90" fill="#58b3b0"/><path d="M390 318h150M420 336h90M440 354h50" stroke="#fff0b8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 340C120 270 230 300 330 350S560 400 660 340V720H0Z" fill="#8fae3c"/>
+    <path d="M0 430C160 370 330 400 660 480V720H0Z" fill="#5f8f38"/>
+    <g fill="#1f5134"><path d="M70 372c-22-50-14-120 0-150 14 30 22 100 0 150Z"/><path d="M116 366c-18-40-12-96 0-122 12 26 18 82 0 122Z"/><path d="M160 366c-14-30-9-74 0-94 9 20 14 64 0 94Z"/></g>
+    <path d="M190 350v-44l34-22 34 22v44Z" fill="#f6e7c1"/><path d="M182 310l42-30 42 30Z" fill="#c9573a"/><rect x="216" y="322" width="16" height="28" fill="#7a3b2c"/>
+    <path d="M0 520C200 470 420 500 660 570V720H0Z" fill="#2f6e3c"/>
+  </symbol>
+  <symbol id="bild-k-reben" viewBox="0 0 660 260">
+    <g fill="none" stroke="#5a3a28" stroke-width="12"><path d="M70 260V90M250 260V90M430 260V90M610 260V90"/></g>
+    <path d="M0 110H660" stroke="#5a3a28" stroke-width="5"/>
+    <g fill="#3f8a3f"><circle cx="40" cy="90" r="46"/><circle cx="110" cy="70" r="52"/><circle cx="190" cy="94" r="46"/><circle cx="262" cy="68" r="52"/><circle cx="342" cy="92" r="46"/><circle cx="420" cy="70" r="52"/><circle cx="500" cy="92" r="46"/><circle cx="575" cy="70" r="52"/><circle cx="640" cy="92" r="46"/></g>
+    <g fill="#62ab4b"><circle cx="80" cy="60" r="24"/><circle cx="230" cy="56" r="24"/><circle cx="390" cy="56" r="24"/><circle cx="545" cy="58" r="24"/></g>
+    <use href="#bild-traube" x="120" y="96" width="62" height="92"/><use href="#bild-traube" x="310" y="104" width="62" height="92"/><use href="#bild-traube" x="490" y="98" width="62" height="92"/>
+  </symbol>
+  <symbol id="bild-traube" viewBox="0 0 62 92"><path d="M31 0v14" stroke="#5a3a28" stroke-width="5"/><g class="beere"><circle cx="14" cy="22" r="12"/><circle cx="32" cy="20" r="12"/><circle cx="49" cy="23" r="12"/><circle cx="22" cy="40" r="12"/><circle cx="41" cy="41" r="12"/><circle cx="31" cy="58" r="12"/><circle cx="32" cy="76" r="10"/></g></symbol>
+  <symbol id="bild-k-nacht" viewBox="0 0 660 720">
+    <rect width="660" height="720" fill="#0c2b33"/><circle cx="160" cy="140" r="62" fill="#f6eec0"/><circle cx="188" cy="124" r="54" fill="#0c2b33"/>
+    <g fill="#f6eec0"><circle cx="320" cy="90" r="4"/><circle cx="420" cy="180" r="3"/><circle cx="520" cy="80" r="4"/><circle cx="260" cy="220" r="3"/><circle cx="70" cy="280" r="4"/><circle cx="590" cy="230" r="3"/><circle cx="380" cy="290" r="3"/></g>
+    <path d="M0 470C180 400 380 430 660 500V720H0Z" fill="#17494a"/><path d="M0 560C200 520 420 540 660 590V720H0Z" fill="#0f3a3a"/>
+  </symbol>
+  <symbol id="bild-k-keller" viewBox="0 0 660 720">
+    <rect width="660" height="720" fill="#2b1328"/>
+    <path d="M60 720V330C60 90 600 90 600 330V720Z" fill="#59304a"/><path d="M110 720V350C110 150 550 150 550 350V720Z" fill="#3d1d36"/>
+    <g fill="none" stroke="#2b1328" stroke-width="6"><path d="M62 400h48M60 480h50M60 560h50M550 400h48M550 480h50M550 560h50M118 220l34 34M546 220l-36 34M220 142l16 40M440 142l-16 40M330 132v42"/></g>
+    <path d="M0 640H660V720H0Z" fill="#1d0c1b"/>
+    <path d="M330 150v70" stroke="#d9a441" stroke-width="4"/><path d="M300 250h60l-14-32h-32Z" fill="#d9a441"/><circle class="flacker" cx="330" cy="262" r="16" fill="#ffe9a0"/><path class="flacker" d="M300 252L170 640H490L360 252Z" fill="#ffe9a0" opacity=".13"/>
+  </symbol>
+
+  <!-- Figuren -->
+  <symbol id="bild-keiler" viewBox="0 0 320 340">
+    <path d="M20 340C20 250 80 210 160 210S300 250 300 340Z" fill="#4a2d25"/>
+    <path d="M52 120L62 62 84 84 96 34 118 66 138 14 160 58 184 14 202 66 226 34 238 84 260 62 268 120Z" fill="#2c1a17"/>
+    <path d="M70 110L34 48C70 46 104 62 116 92ZM250 110L286 48C250 46 216 62 204 92Z" fill="#6b4434"/><path d="M76 98L52 60C72 62 92 72 102 88ZM244 98L268 60C248 62 228 72 218 88Z" fill="#e79a84"/>
+    <path d="M56 150C56 70 264 70 264 150C276 220 232 292 160 292S44 220 56 150Z" fill="#6b4434"/>
+    <ellipse cx="112" cy="148" rx="24" ry="26" fill="#fff"/><ellipse cx="208" cy="148" rx="24" ry="26" fill="#fff"/><circle cx="118" cy="152" r="10" fill="#1c1210"/><circle cx="202" cy="152" r="10" fill="#1c1210"/>
+    <g class="lid" fill="#6b4434"><ellipse cx="112" cy="148" rx="26" ry="28"/><ellipse cx="208" cy="148" rx="26" ry="28"/></g>
+    <path d="M84 112Q112 98 138 114M236 112Q208 98 182 114" fill="none" stroke="#2c1a17" stroke-width="11" stroke-linecap="round"/>
+    <path d="M100 262C120 284 200 284 220 262" fill="none" stroke="#2c1a17" stroke-width="7" stroke-linecap="round"/>
+    <path d="M92 252C70 236 64 210 74 186 82 206 96 220 116 228ZM228 252C250 236 256 210 246 186 238 206 224 220 204 228Z" fill="#fff6dc"/>
+    <ellipse cx="160" cy="216" rx="66" ry="42" fill="#c97f68"/><ellipse cx="138" cy="216" rx="12" ry="17" fill="#5a2a22"/><ellipse cx="182" cy="216" rx="12" ry="17" fill="#5a2a22"/>
+  </symbol>
+  <symbol id="bild-keiler-seite" viewBox="0 0 320 220">
+    <path d="M36 76L50 40 70 56 88 22 108 42 130 10 150 36 176 14 192 46 214 34 222 70Z" fill="#2c1a17"/>
+    <path d="M18 112C22 60 110 26 180 42 232 50 262 80 284 108L314 126 310 148 270 152C254 168 240 168 226 162V208H202L196 168C160 176 122 174 98 168L94 208H70L60 158C34 152 16 138 18 112Z" fill="#5b382c"/>
+    <path d="M216 66L200 30 240 56Z" fill="#7a4d3b"/><circle cx="250" cy="98" r="7" fill="#fff"/><circle cx="252" cy="99" r="4" fill="#1c1210"/><path d="M280 146c14-2 20-14 18-28-8 10-18 14-26 16Z" fill="#fff6dc"/><path d="M20 106C2 98 4 82 14 84" fill="none" stroke="#5b382c" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bild-vespa" viewBox="0 0 380 270">
+    <circle cx="86" cy="218" r="46" fill="#1d2a2a"/><circle cx="86" cy="218" r="21" fill="#dfe3e0"/><circle cx="306" cy="218" r="46" fill="#1d2a2a"/><circle cx="306" cy="218" r="21" fill="#dfe3e0"/>
+    <path d="M24 196C24 120 96 104 160 118L182 196H244L272 74H300L296 170C326 168 350 186 356 212H266C256 226 246 230 230 230H142C140 180 40 172 36 220Z" fill="#7fc6b0"/>
+    <path d="M44 170C60 136 110 130 142 142L150 176C120 160 70 156 44 170Z" fill="#a8dcca"/><path d="M58 112C80 88 150 88 172 106L164 124H66Z" fill="#8a4a2c"/>
+    <path d="M286 78L270 40M270 40L240 48" stroke="#1d2a2a" stroke-width="11" stroke-linecap="round"/><path d="M264 34C290 24 312 34 312 52S292 74 272 66Z" fill="#7fc6b0"/><ellipse cx="310" cy="50" rx="10" ry="16" fill="#fff3b0"/>
+  </symbol>
+  <symbol id="bild-flasche" viewBox="0 0 120 400">
+    <path d="M42 24H78V130C78 160 112 170 112 214V380Q112 396 96 396H24Q8 396 8 380V214C8 170 42 160 42 130Z" fill="#7da653"/><path class="fuellung" d="M44 140H76C78 166 106 176 106 216V378Q106 390 94 390H26Q14 390 14 378V216C14 176 42 166 44 140Z" fill="#e6e36a"/>
+    <path d="M40 14H80V84H40Z" fill="#17301f"/><rect x="8" y="232" width="104" height="116" fill="#fdfbe6"/><use href="#bild-keiler-seite" x="24" y="240" width="72" height="50"/><text x="60" y="314" text-anchor="middle" font-family="Caprasimo" font-size="21" fill="#17301f">Cacciata</text><text x="60" y="334" text-anchor="middle" font-family="Hanken Grotesk" font-size="12" fill="#17301f">Vermentino</text>
+    <path d="M22 222V370" stroke="#fff" stroke-width="5" opacity=".45"/>
+  </symbol>
+  <symbol id="bild-glas" viewBox="0 0 120 230"><path d="M22 10H98C108 90 92 126 60 126S12 90 22 10Z" fill="#fff" opacity=".35"/><path d="M19 52H101C102 96 88 120 60 120S18 96 19 52Z" fill="#e6e36a"/><path d="M60 126V214M28 218H92" stroke="var(--stiel,#fff)" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="bild-fass" viewBox="0 0 260 300"><path d="M40 10H220C262 100 262 200 220 290H40C-2 200-2 100 40 10Z" fill="#a9682f"/><path d="M84 10C62 100 62 200 84 290M130 10V290M176 10C198 100 198 200 176 290" fill="none" stroke="#7c4619" stroke-width="6"/><path d="M26 52H234M10 122H250M10 178H250M26 248H234" stroke="#4b4a52" stroke-width="14"/></symbol>
+  <symbol id="bild-du" viewBox="0 0 180 240" overflow="visible">
+    <path d="M24 150C10 60 50 34 92 34S172 62 156 150C160 190 150 214 140 220H40C30 214 20 190 24 150Z" style="fill:var(--haar,#5b3524);opacity:var(--lang,0)"/><circle cx="32" cy="152" r="13" fill="var(--haut,#f2bd96)"/><circle cx="148" cy="152" r="13" fill="var(--haut,#f2bd96)"/>
+    <path d="M74 200H106V250H74Z" fill="var(--haut,#e9ae85)"/>
+    <path d="M56 236H124C158 240 166 280 168 380H12C14 280 22 240 56 236Z" fill="var(--hemd,#c23a68)"/><path d="M66 236Q90 262 114 236" fill="var(--haut,#e9ae85)"/>
+    <path d="M34 140C34 80 146 80 146 140S126 220 90 220 34 200 34 140Z" fill="var(--haut,#f2bd96)"/>
+    <path d="M30 138C26 70 60 52 96 54 140 54 156 88 150 138 138 124 128 108 122 92 96 112 60 118 44 112 40 120 36 130 30 138Z" fill="var(--haar,#5b3524)"/>
+    <g fill="#17301f"><circle cx="66" cy="150" r="7.5"/><circle cx="114" cy="150" r="7.5"/></g><path d="M56 132q10-8 20-2M104 130q10-6 20 2" fill="none" stroke="#17301f" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M90 156q9 14-2 18" fill="none" stroke="#b9764f" stroke-width="4.5" stroke-linecap="round"/><path d="M68 190Q90 208 112 190" fill="none" stroke="#8a2f25" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bild-du-traurig" viewBox="0 0 180 240" overflow="visible">
+    <path d="M24 150C10 60 50 34 92 34S172 62 156 150C160 190 150 214 140 220H40C30 214 20 190 24 150Z" style="fill:var(--haar,#5b3524);opacity:var(--lang,0)"/><circle cx="32" cy="152" r="13" fill="var(--haut,#f2bd96)"/><circle cx="148" cy="152" r="13" fill="var(--haut,#f2bd96)"/>
+    <path d="M74 200H106V250H74Z" fill="var(--haut,#e9ae85)"/>
+    <path d="M56 236H124C158 240 166 280 168 380H12C14 280 22 240 56 236Z" fill="var(--hemd,#c23a68)"/><path d="M66 236Q90 262 114 236" fill="var(--haut,#e9ae85)"/>
+    <path d="M34 140C34 80 146 80 146 140S126 220 90 220 34 200 34 140Z" fill="var(--haut,#f2bd96)"/>
+    <path d="M30 138C26 70 60 52 96 54 140 54 156 88 150 138 138 124 128 108 122 92 96 112 60 118 44 112 40 120 36 130 30 138Z" fill="var(--haar,#5b3524)"/>
+    <g fill="#17301f"><circle cx="66" cy="150" r="7.5"/><circle cx="114" cy="150" r="7.5"/></g><path d="M54 136q8-10 22-10M126 136q-8-10-22-10" fill="none" stroke="#17301f" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M90 156q9 14-2 18" fill="none" stroke="#b9764f" stroke-width="4.5" stroke-linecap="round"/><path d="M70 202Q90 186 110 202" fill="none" stroke="#8a2f25" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bild-nonna" viewBox="0 0 320 420">
+    <path d="M160 170C240 170 270 300 290 420H30C50 300 80 170 160 170Z" fill="#28324a"/><path d="M112 246H208L228 420H92Z" fill="#fff"/><path d="M120 300H203M114 340H210M108 380H216" stroke="#d8412f" stroke-width="6"/>
+    <circle cx="160" cy="34" r="32" fill="#c9ccd2"/><circle cx="160" cy="114" r="74" fill="#c9ccd2"/><path d="M98 118C98 70 222 70 222 118 222 170 196 192 160 192S98 170 98 118Z" fill="#f1b48f"/>
+    <path d="M96 112C120 70 200 70 224 112 210 60 110 60 96 112Z" fill="#dfe1e5"/>
+    <circle cx="130" cy="122" r="24" fill="#fff" stroke="#17301f" stroke-width="5"/><circle cx="190" cy="122" r="24" fill="#fff" stroke="#17301f" stroke-width="5"/><path d="M154 120h12" stroke="#17301f" stroke-width="5"/><circle cx="132" cy="124" r="7"/><circle cx="188" cy="124" r="7"/>
+    <path d="M114 88q14-10 30-2M206 88q-14-10-30-2" fill="none" stroke="#8d9097" stroke-width="7" stroke-linecap="round"/><path d="M160 130q10 14-2 18" fill="none" stroke="#c97f5f" stroke-width="5" stroke-linecap="round"/><path d="M134 160q26 22 52 0" fill="none" stroke="#8a2f25" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#e58f77" opacity=".6"><circle cx="112" cy="152" r="10"/><circle cx="208" cy="152" r="10"/></g>
+  </symbol>
+  <symbol id="bild-k-raum" viewBox="0 0 660 720">
+    <rect width="660" height="720" fill="#e9b872"/><path d="M0 0H660V60H0Z" fill="#7b4a2c"/><path d="M90 0V60M260 0V60M430 0V60M600 0V60" stroke="#5a3a28" stroke-width="26"/>
+    <path d="M330 420V210C330 110 570 110 570 210V420Z" fill="#ffc48a"/><circle cx="500" cy="220" r="32" fill="#fff0b8"/><path d="M330 300H570V420H330Z" fill="#58b3b0"/><path d="M330 330C400 290 480 330 570 316V420H330Z" fill="#8fae3c"/><path d="M330 380C420 350 500 370 570 390V420H330Z" fill="#5f8f38"/>
+    <path d="M330 420V210C330 110 570 110 570 210V420ZM450 136V420M330 270H570" fill="none" stroke="#7b4a2c" stroke-width="12"/>
+    <path d="M60 220H250M60 330H250" stroke="#7b4a2c" stroke-width="12"/><g fill="#5f8f38"><path d="M76 214V160l10-14V126h14v20l10 14v54Z"/><path d="M190 214V160l10-14V126h14v20l10 14v54Z"/></g><path d="M133 214V160l10-14V126h14v20l10 14v54Z" fill="#c9573a"/><g fill="#fdfbe6"><circle cx="100" cy="292" r="32"/><circle cx="160" cy="292" r="32"/><circle cx="218" cy="292" r="32"/></g>
+  </symbol>
+  <symbol id="bild-k-tisch" viewBox="0 0 660 200"><path d="M0 0H660V200H0Z" fill="#fff"/><path d="M0 40H660M0 110H660M0 180H660M60 0V200M180 0V200M300 0V200M420 0V200M540 0V200" stroke="#d8412f" stroke-width="16" opacity=".6"/></symbol>
+  <symbol id="bild-fisch" viewBox="0 0 460 260"><ellipse cx="230" cy="140" rx="226" ry="112" fill="#fdfbe6"/><ellipse cx="230" cy="136" rx="180" ry="82" fill="#fff" stroke="#8fae3c" stroke-width="6"/><path d="M90 130C130 74 260 70 312 130 260 190 130 186 90 130Z" fill="#6d8fa3"/><path d="M302 130L366 84V176Z" fill="#54768a"/><circle cx="136" cy="120" r="11" fill="#fff"/><circle cx="135" cy="120" r="5"/><path d="M184 96q16 34 0 68M220 92q18 38 0 78M254 98q16 34 0 66" fill="none" stroke="#54768a" stroke-width="6"/><g fill="#d5e04d" stroke="#8fae3c" stroke-width="5"><circle cx="160" cy="200" r="20"/><circle cx="292" cy="196" r="20"/></g></symbol>
+  <symbol id="bild-topf" viewBox="0 0 360 300"><path d="M120 60q-22-26 0-52M180 60q-22-26 0-52M240 60q-22-26 0-52" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/><path d="M40 130H320V250Q320 290 280 290H80Q40 290 40 250Z" fill="#c9573a"/><path d="M40 170H8M320 170H352" stroke="#8a3524" stroke-width="20" stroke-linecap="round"/><ellipse cx="180" cy="130" rx="140" ry="38" fill="#8a3524"/><ellipse cx="180" cy="130" rx="120" ry="28" fill="#5a2a1c"/><g fill="#8f5236"><ellipse cx="130" cy="126" rx="26" ry="11"/><ellipse cx="200" cy="138" rx="28" ry="11"/><ellipse cx="240" cy="122" rx="20" ry="9"/></g></symbol>
+  <symbol id="bild-pfirsich" viewBox="0 0 140 140"><circle cx="70" cy="78" r="56" fill="#ff9a76"/><path d="M70 24C40 60 46 110 74 134" fill="none" stroke="#e2714e" stroke-width="7"/><path d="M72 26C84 0 118 2 128 14 112 34 88 38 72 26Z" fill="#5f8f38"/></symbol>
+  <symbol id="bild-limette" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#7fae2e"/><circle cx="70" cy="70" r="50" fill="#f0f5d2"/><g fill="#c5dc55"><path id="bild-schnitz" d="M70 64L52 28Q70 20 88 28Z"/><use href="#bild-schnitz" transform="rotate(60 70 70)"/><use href="#bild-schnitz" transform="rotate(120 70 70)"/><use href="#bild-schnitz" transform="rotate(180 70 70)"/><use href="#bild-schnitz" transform="rotate(240 70 70)"/><use href="#bild-schnitz" transform="rotate(300 70 70)"/></g></symbol>
+  <symbol id="bild-gras" viewBox="0 0 140 140"><g fill="none" stroke="#5f9a3c" stroke-width="10" stroke-linecap="round"><path d="M70 134C70 90 66 50 50 14M58 134C52 100 40 70 16 50M82 134C84 100 96 66 122 40M94 134C98 116 112 98 130 90M46 134C42 120 30 104 12 98"/></g></symbol>
+  <symbol id="bild-tank" viewBox="0 0 220 340"><path d="M20 60Q110-20 200 60V280Q110 330 20 280Z" fill="#c4ced1"/><path d="M44 66V280" stroke="#eef4f4" stroke-width="16"/><path d="M20 110H200M20 230H200" stroke="#94a2a7" stroke-width="6"/><path d="M40 290V336M180 290V336" stroke="#94a2a7" stroke-width="14"/><circle cx="130" cy="170" r="32" fill="#94a2a7"/><circle cx="130" cy="170" r="21" fill="#e6eceb"/><path d="M130 170l12-14" stroke="#d8412f" stroke-width="5"/></symbol>
+</svg>
+
 <div class="reveal">
 <div class="slides">
 
-<!-- ==================== OPENING ==================== -->
-
-<section id="title">
-  <img class="bleed-right" src="assets/tower.svg" alt="">
-  <div class="half-left bottom">
-    <h1>Slide reference</h1>
-    <p class="lead" style="margin-top: 28px">Every layout, table, chart and animation in this template, ready to copy.</p>
-    <p class="small" style="margin-top: 28px">Press <kbd>C</kbd> on any slide to copy its HTML, <kbd>Esc</kbd> for an overview.</p>
-  </div>
-  <aside class="notes">Title slide: a picture on one half, text at the bottom of the other. Swap the image in the bleed-right tag.</aside>
+<section id="titel" class="deckel">
+  <svg class="voll" viewBox="0 0 1280 720" aria-hidden="true"><rect width="1280" height="720" fill="#ffc48a"/><circle cx="960" cy="230" r="150" fill="#fff0b8"/><rect y="330" width="1280" height="120" fill="#58b3b0"/><path d="M880 352h170M910 372h110M930 392h70" stroke="#fff0b8" stroke-width="7" stroke-linecap="round"/><path d="M0 400C260 330 520 380 760 420S1120 420 1280 380V720H0Z" fill="#8fae3c"/><path d="M0 500C300 420 700 470 1280 520V720H0Z" fill="#5f8f38"/><path d="M0 620C300 560 800 590 1280 610V720H0Z" fill="#2f6e3c"/>
+    <use href="#bild-k-reben" x="560" y="470" width="460" height="250"/><use href="#bild-k-reben" x="900" y="500" width="460" height="250"/><g class="atmen"><use href="#bild-keiler" x="730" y="300" width="400" height="425"/></g><use href="#bild-flasche" x="1120" y="280" width="124" height="413"/></svg>
+  <h1>Die Jagd nach dem Cacciata</h1>
+  <p class="klappe">Eine Geschichte aus der Toskana, in der ihr entscheidet, wie es weitergeht.</p>
+  <nav><a href="#start">Geschichte beginnen</a></nav>
+  <aside class="notes">Klick oder A/B/C wählt, Pfeil rechts geht weiter, Pfeil links zurück, F ist Vollbild.</aside>
 </section>
 
-<section id="contents">
-  <h2>Contents</h2>
-  <ul class="contents">
-    <li><a href="#/layouts">Layouts</a><span>Columns, pictures, quotes, big numbers</span></li>
-    <li><a href="#/text">Text</a><span>Type sizes, lists, emphasis, Markdown</span></li>
-    <li><a href="#/tables">Tables</a><span>Plain, highlighted, matrix, bars in cells</span></li>
-    <li><a href="#/charts">Charts</a><span>Bars, lines, stacks, doughnuts</span></li>
-    <li><a href="#/diagrams">Diagrams</a><span>Timeline, process, plan, drawings</span></li>
-    <li><a href="#/fragments">Step by step</a><span>Revealing, swapping and marking content</span></li>
-    <li><a href="#/motion">Motion</a><span>Auto-animate and slide transitions</span></li>
-    <li><a href="#/code">Code and maths</a><span>Line highlights, formulas</span></li>
-    <li><a href="#/backgrounds">Backgrounds and media</a><span>Colour, picture, video, live page</span></li>
-    <li><a href="#/presenting">Presenting</a><span>Notes, shortcuts, PDF</span></li>
-  </ul>
-  <aside class="notes">Links use the id of the target slide: href="#/layouts".</aside>
+<section id="start" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-raum" x="0" y="0" width="660" height="720"/><use href="#bild-nonna" x="60" y="240" width="260" height="341"/><use href="#bild-du" x="390" y="330" width="170" height="227"/><use href="#bild-k-tisch" x="0" y="520" width="660" height="200"/><g style="--stiel:#8fa8a4"><use href="#bild-glas" x="300" y="420" width="100" height="192"/></g></svg>
+  <div class="text"><h2>Ein Wein mit einer Geschichte</h2>
+    <p>Du machst im September Urlaub in der Toskana und suchst einen Wein für die Silvesterfeier mit deinen Freunden. Er soll gut schmecken, und du möchtest auch etwas über ihn erzählen können.</p>
+    <p>In einer kleinen Trattoria schenkt dir die Wirtin Assunta einen Weißwein ein, der dir sofort gefällt. Er heißt Cacciata, und leider war das ihre letzte Flasche.</p>
+    <nav><a href="#probe">Assunta nach dem Wein fragen</a></nav></div>
 </section>
 
-<!-- ==================== LAYOUTS ==================== -->
-
-<section>
-  <section id="layouts" data-background-color="#ffe600">
-    <h1 class="bottom">Layouts</h1>
-    <p class="lead" style="margin-top: 24px">Section divider: one word on a full field of the accent colour.</p>
-    <aside class="notes">Each topic in this deck is a vertical stack. Press down to go through it, right to skip to the next topic.</aside>
-  </section>
-
-  <section>
-    <h2>Heading and text</h2>
-    <p class="lead">The default slide. A lead paragraph carries the point in one or two sentences.</p>
-    <p style="margin-top: 28px">Normal text follows below it. Lines stop at a comfortable reading length even though the slide is wider, so you can leave the right side empty without it looking unfinished.</p>
-  </section>
-
-  <section>
-    <h2>Two equal columns</h2>
-    <div class="cols">
-      <div class="rule">
-        <h3>First idea</h3>
-        <p>Use this when both sides weigh the same: two options, two teams, a problem and its answer.</p>
-      </div>
-      <div class="rule">
-        <h3>Second idea</h3>
-        <p>The rule above each column ties the heading to its text without drawing a box around it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Wide and narrow column</h2>
-    <div class="cols wide-left fill">
-      <figure>
-        <img src="assets/city.svg" alt="Drawing of a city block with one yellow tower">
-        <figcaption>class="cols wide-left". Use wide-right for the mirror image.</figcaption>
-      </figure>
-      <div>
-        <h3>What to notice</h3>
-        <ul>
-          <li>The picture gets two thirds</li>
-          <li>The comment gets one third</li>
-          <li>Both fill the slide height</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Three columns</h2>
-    <div class="cols three">
-      <div class="rule"><h3>Plan</h3><p>Agree what the talk has to change in the listener’s mind.</p></div>
-      <div class="rule"><h3>Draft</h3><p>Write one sentence per slide before choosing any layout.</p></div>
-      <div class="rule"><h3>Cut</h3><p>Remove every slide whose sentence nobody would miss.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Two by two</h2>
-    <div class="grid-2x2 fill">
-      <div class="accent"><h3>Do now</h3><p>High value, little effort</p></div>
-      <div class="plane"><h3>Plan</h3><p>High value, much effort</p></div>
-      <div class="plane"><h3>Fit in</h3><p>Low value, little effort</p></div>
-      <div class="plane"><h3>Drop</h3><p>Low value, much effort</p></div>
-    </div>
-  </section>
-
-  <section>
-    <img class="bleed-left" src="assets/stairs.svg" alt="Drawing of a staircase with one yellow step">
-    <div class="half-right center">
-      <h2>Picture on one half</h2>
-      <p>The image runs to the edges and is cropped to fit. Use <code>bleed-left</code> or <code>bleed-right</code> on the image and the opposite half for the text.</p>
-    </div>
-  </section>
-
-  <section data-background-image="assets/city.svg">
-    <div class="panel bottom">
-      <h2>Picture behind the slide</h2>
-      <p>A panel keeps the text readable on any photo.</p>
-    </div>
-    <aside class="notes">data-background-image fills the whole window, also on screens that are not 16:9.</aside>
-  </section>
-
-  <section>
-    <h2>Picture gallery</h2>
-    <div class="cols three fill">
-      <figure><img src="assets/city.svg" data-preview-image alt="City"><figcaption>Click to enlarge</figcaption></figure>
-      <figure><img src="assets/tower.svg" data-preview-image alt="Tower"><figcaption>Any number of columns</figcaption></figure>
-      <figure><img src="assets/stairs.svg" data-preview-image alt="Stairs"><figcaption>Images crop to equal size</figcaption></figure>
-    </div>
-    <aside class="notes">data-preview-image opens the picture in reveal.js's lightbox. Escape closes it.</aside>
-  </section>
-
-  <section>
-    <div class="center">
-      <div class="big-number"><span data-count="1240">1,240</span></div>
-      <p class="lead" style="margin-top: 32px">One number and what it means. It counts up when the slide appears.</p>
-      <p class="source">Example data</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Key figures in a row</h2>
-    <div class="cols four center">
-      <div class="rule"><div class="stat"><span data-count="86">86</span>%</div><p>finished on time</p></div>
-      <div class="rule"><div class="stat"><span data-count="412">412</span></div><p>people reached</p></div>
-      <div class="rule"><div class="stat">3.4×</div><p>faster than before</p></div>
-      <div class="rule"><div class="stat"><mark>€18k</mark></div><p>saved each month</p></div>
-    </div>
-    <p class="source">Example data. Mark at most one figure.</p>
-  </section>
-
-  <section class="dark" data-background-color="#1a1a19">
-    <div class="center">
-      <blockquote>A quotation gets the whole slide, large, with nothing else competing for attention.</blockquote>
-      <p class="muted" style="margin-top: 36px">Name of the speaker, where they said it</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Before and after</h2>
-    <div class="cols fill" style="gap: 0">
-      <div class="plane">
-        <h3>Before</h3>
-        <ul>
-          <li>Five tools for one report</li>
-          <li>Numbers copied by hand</li>
-          <li>Two days until it is ready</li>
-        </ul>
-      </div>
-      <div class="accent">
-        <h3>After</h3>
-        <ul>
-          <li>One shared source</li>
-          <li>Numbers update themselves</li>
-          <li>Ready the same morning</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div><h2 class="r-fit-text">Fit one line to the full width</h2></div>
-    <p class="lead bottom">Add <code>r-fit-text</code> to a heading inside its own div and reveal.js picks the largest size that fits.</p>
-  </section>
+<section id="probe" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#ffc48a"/><circle cx="300" cy="350" r="250" fill="#ffdcae"/><use href="#bild-glas" x="190" y="130" width="240" height="460"/><use href="#bild-limette" x="40" y="120" width="150" height="150"/><use href="#bild-pfirsich" x="410" y="90" width="160" height="160"/><use href="#bild-gras" x="40" y="430" width="160" height="160"/><use href="#bild-traube" x="425" y="400" width="120" height="178"/></svg>
+  <div class="text"><h2>Was Assunta erzählt</h2>
+    <p>Der Wein ist trocken und frisch und duftet nach Limette, Pfirsich und Gras. Nach Vanille oder Holz schmeckt er nicht. Die Rebsorte heißt Vermentino und wächst gern mit Blick aufs Meer.</p>
+    <p>„Er kommt von der Familie Castellani“, sagt Assunta. „Die hat vor über hundert Jahren in Montecalvoli am Arno angefangen. Ob dort noch jemand ist, weiß ich nicht. In Florenz bekommst du dagegen fast jeden Wein.“</p>
+    <nav><a href="#florenz">In den Weinhandlungen von Florenz suchen</a><a href="#arno">Nach Montecalvoli am Arno fahren</a></nav></div>
+  <aside class="notes">A = verloren. B = weiter. Fakt: Alfredo Castellani füllte in Montecalvoli seinen ersten eigenen Wein ab, die Firma nennt 1903 als Gründungsjahr.</aside>
 </section>
 
-<!-- ==================== TEXT ==================== -->
-
-<section>
-  <section id="text" data-background-color="#ffe600">
-    <h1 class="bottom">Text</h1>
-    <p class="lead" style="margin-top: 24px">Sizes, lists and emphasis.</p>
-  </section>
-
-  <section>
-    <h2>Type sizes</h2>
-    <h1>Heading 1</h1>
-    <h2 style="margin: 18px 0">Heading 2, the slide title</h2>
-    <h3>Heading 3, for columns and groups</h3>
-    <p class="lead">Lead paragraph, class="lead"</p>
-    <p>Body text, the default</p>
-    <p class="small">Small print for captions and sources, class="small"</p>
-  </section>
-
-  <section>
-    <h2>Lists</h2>
-    <div class="cols three">
-      <div>
-        <h3>Bullets</h3>
-        <ul>
-          <li>Short lines</li>
-          <li>Same grammar in each
-            <ul><li>One level of nesting</li></ul>
-          </li>
-          <li>Five at most</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Numbers</h3>
-        <ol>
-          <li>For real sequences</li>
-          <li>Or to refer back to</li>
-          <li>Never as decoration</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Checks</h3>
-        <ul class="checks">
-          <li>Things that are done</li>
-          <li>Requirements met</li>
-          <li>class="checks"</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Emphasis</h2>
-    <p class="lead">Use <strong>bold</strong> for terms, <em>italics</em> for stress, and <mark>the marker</mark> for the one phrase people should remember.</p>
-    <p class="lead" style="margin-top: 28px">There is also <code>inline code</code>, a <kbd>Key</kbd>, a <a href="https://revealjs.com" target="_blank" rel="noopener">link</a> and a footnote.<sup>1</sup></p>
-    <p class="small bottom"><sup>1</sup> Footnotes sit at the bottom: class="small bottom".</p>
-  </section>
-
-  <section>
-    <h2>Callout</h2>
-    <p>Normal text explains the background. The yellow field below holds the decision, warning or request.</p>
-    <div class="accent" style="margin-top: 36px">
-      <h3>We need a decision by Friday</h3>
-      <p>One callout per slide. Use <code>class="plane"</code> for a quieter grey version.</p>
-    </div>
-  </section>
-
-  <section data-markdown>
-    <textarea data-template>
-## Slide written in Markdown
-
-Handy for text-heavy slides. Everything between the `textarea` tags is Markdown:
-
-- **bold**, *italics*, `code` and [links](https://revealjs.com/markdown/)
-- lists and tables
-
-| Syntax | Result |
-| --- | --- |
-| `## Title` | Slide title |
-| `Note:` | Speaker notes |
-
-Note: Text after "Note:" goes to the speaker notes.
-    </textarea>
-  </section>
-</section>
-
-<!-- ==================== TABLES ==================== -->
-
-<section>
-  <section id="tables" data-background-color="#ffe600">
-    <h1 class="bottom">Tables</h1>
-    <p class="lead" style="margin-top: 24px">All sample figures are invented.</p>
-  </section>
-
-  <section>
-    <h2>Plain table with a total</h2>
-    <table>
-      <thead><tr><th>Region</th><th class="num">Visitors</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead>
-      <tbody>
-        <tr><th>North</th><td class="num">12,400</td><td class="num">620</td><td class="num">€ 31,000</td></tr>
-        <tr><th>South</th><td class="num">9,800</td><td class="num">588</td><td class="num">€ 27,600</td></tr>
-        <tr><th>East</th><td class="num">7,100</td><td class="num">284</td><td class="num">€ 14,900</td></tr>
-        <tr><th>West</th><td class="num">15,300</td><td class="num">918</td><td class="num">€ 45,200</td></tr>
-      </tbody>
-      <tfoot><tr><th>Total</th><td class="num">44,600</td><td class="num">2,410</td><td class="num">€ 118,700</td></tr></tfoot>
-    </table>
-    <p class="source bottom">Numbers align right with class="num".</p>
-  </section>
-
-  <section>
-    <h2>One row stands out</h2>
-    <table>
-      <thead><tr><th>Option</th><th>Set-up</th><th class="num">Cost per year</th><th class="num">Time to launch</th></tr></thead>
-      <tbody>
-        <tr><th>Build it ourselves</th><td>Own team</td><td class="num">€ 90,000</td><td class="num">9 months</td></tr>
-        <tr class="hit"><th>Adapt open source</th><td>Own team, small partner</td><td class="num">€ 35,000</td><td class="num">3 months</td></tr>
-        <tr><th>Buy a licence</th><td>Vendor</td><td class="num">€ 60,000</td><td class="num">2 months</td></tr>
-      </tbody>
-    </table>
-    <p class="source bottom">Put class="hit" on a row or on single cells.</p>
-  </section>
-
-  <section>
-    <h2>Comparison matrix</h2>
-    <table>
-      <thead><tr><th>Feature</th><th>Basic</th><th class="hit">Team</th><th>Company</th></tr></thead>
-      <tbody>
-        <tr><th>Shared projects</th><td class="muted">No</td><td class="hit">Yes</td><td>Yes</td></tr>
-        <tr><th>Storage</th><td>5 GB</td><td class="hit">100 GB</td><td>1 TB</td></tr>
-        <tr><th>Single sign-on</th><td class="muted">No</td><td class="hit">Optional</td><td>Yes</td></tr>
-        <tr><th>Support</th><td>Forum</td><td class="hit">E-mail</td><td>Phone</td></tr>
-      </tbody>
-    </table>
-    <p class="source bottom">The recommended column is marked cell by cell.</p>
-  </section>
-
-  <section>
-    <h2>Bars inside the table</h2>
-    <table>
-      <thead><tr><th style="width: 24%">Channel</th><th>Share of sign-ups</th><th class="num" style="width: 12%">Share</th></tr></thead>
-      <tbody>
-        <tr class="hit"><th>Recommendations</th><td><span class="bar" style="--v: 84"></span></td><td class="num">42 %</td></tr>
-        <tr><th>Search</th><td><span class="bar" style="--v: 54"></span></td><td class="num">27 %</td></tr>
-        <tr><th>Events</th><td><span class="bar" style="--v: 38"></span></td><td class="num">19 %</td></tr>
-        <tr><th>Advertising</th><td><span class="bar" style="--v: 24"></span></td><td class="num">12 %</td></tr>
-      </tbody>
-    </table>
-    <p class="source bottom">Bar length is --v in percent of the cell. Here 50 % share would fill it.</p>
-  </section>
-
-  <section>
-    <h2>Rows appear one at a time</h2>
-    <table>
-      <thead><tr><th>Phase</th><th>Result</th><th>Who</th></tr></thead>
-      <tbody>
-        <tr><th>Research</th><td>Twelve interviews, one page of findings</td><td>Design</td></tr>
-        <tr class="fragment"><th>Prototype</th><td>Clickable draft, tested with five people</td><td>Design, engineering</td></tr>
-        <tr class="fragment"><th>Pilot</th><td>One region live for four weeks</td><td>Operations</td></tr>
-        <tr class="fragment"><th>Launch</th><td>All regions, old system switched off</td><td>Everyone</td></tr>
-      </tbody>
-    </table>
-    <p class="source bottom">Put class="fragment" on the rows.</p>
-  </section>
-
-  <section>
-    <h2>Dense table</h2>
-    <table class="compact zebra">
-      <thead><tr><th>Month</th><th class="num">Jan</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Apr</th><th class="num">May</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Aug</th><th class="num">Sep</th></tr></thead>
-      <tbody>
-        <tr><th>Berlin</th><td class="num">41</td><td class="num">44</td><td class="num">52</td><td class="num">58</td><td class="num">61</td><td class="num">66</td><td class="num">59</td><td class="num">57</td><td class="num">70</td></tr>
-        <tr><th>Hamburg</th><td class="num">33</td><td class="num">31</td><td class="num">38</td><td class="num">40</td><td class="num">47</td><td class="num">49</td><td class="num">45</td><td class="num">44</td><td class="num">52</td></tr>
-        <tr><th>Cologne</th><td class="num">28</td><td class="num">30</td><td class="num">29</td><td class="num">35</td><td class="num">36</td><td class="num">41</td><td class="num">38</td><td class="num">37</td><td class="num">43</td></tr>
-        <tr><th>Munich</th><td class="num">39</td><td class="num">42</td><td class="num">47</td><td class="num">51</td><td class="num">55</td><td class="num">54</td><td class="num">56</td><td class="num">50</td><td class="num hit">78</td></tr>
-        <tr><th>Leipzig</th><td class="num">17</td><td class="num">19</td><td class="num">22</td><td class="num">21</td><td class="num">26</td><td class="num">29</td><td class="num">27</td><td class="num">30</td><td class="num">33</td></tr>
-        <tr><th>Stuttgart</th><td class="num">24</td><td class="num">23</td><td class="num">27</td><td class="num">31</td><td class="num">30</td><td class="num">34</td><td class="num">32</td><td class="num">31</td><td class="num">37</td></tr>
-        <tr><th>Dresden</th><td class="num">14</td><td class="num">16</td><td class="num">15</td><td class="num">19</td><td class="num">22</td><td class="num">23</td><td class="num">21</td><td class="num">24</td><td class="num">26</td></tr>
-        <tr><th>Bremen</th><td class="num">11</td><td class="num">12</td><td class="num">14</td><td class="num">13</td><td class="num">17</td><td class="num">18</td><td class="num">16</td><td class="num">17</td><td class="num">20</td></tr>
-      </tbody>
-    </table>
-    <p class="source bottom">class="compact zebra". Example data, one marked cell.</p>
-  </section>
-</section>
-
-<!-- ==================== CHARTS ==================== -->
-
-<section>
-  <section id="charts" data-background-color="#ffe600">
-    <h1 class="bottom">Charts</h1>
-    <p class="lead" style="margin-top: 24px">Each chart is drawn from an ordinary HTML table. Change the table and the chart follows.</p>
-  </section>
-
-  <section>
-    <h2>September was the strongest month</h2>
-    <div class="chart fill" data-chart="bar" data-highlight="9">
-      <table>
-        <tr><th>Month</th><th>Orders</th></tr>
-        <tr><td>Jan</td><td>41</td></tr>
-        <tr><td>Feb</td><td>44</td></tr>
-        <tr><td>Mar</td><td>52</td></tr>
-        <tr><td>Apr</td><td>58</td></tr>
-        <tr><td>May</td><td>61</td></tr>
-        <tr><td>Jun</td><td>66</td></tr>
-        <tr><td>Jul</td><td>59</td></tr>
-        <tr><td>Aug</td><td>57</td></tr>
-        <tr><td>Sep</td><td>70</td></tr>
-      </table>
-    </div>
-    <p class="source">Orders per month, example data. data-chart="bar" data-highlight="9"</p>
-    <aside class="notes">Write the finding as the slide title. data-highlight takes the row number to keep dark.</aside>
-  </section>
-
-  <section>
-    <h2>Horizontal bars suit long labels</h2>
-    <div class="chart fill" data-chart="barh" data-highlight="1" data-unit=" %">
-      <table>
-        <tr><th>Reason</th><th>Share</th></tr>
-        <tr><td>Too little time to prepare</td><td>38</td></tr>
-        <tr><td>Unclear goal of the meeting</td><td>27</td></tr>
-        <tr><td>Too many participants</td><td>21</td></tr>
-        <tr><td>Technical problems</td><td>14</td></tr>
-      </table>
-    </div>
-    <p class="source">Why meetings run over, example data. data-chart="barh" data-unit=" %"</p>
-  </section>
-
-  <section>
-    <h2>Lines show a trend</h2>
-    <div class="chart fill" data-chart="line">
-      <table>
-        <tr><th>Quarter</th><th>App</th><th>Website</th><th>Phone</th></tr>
-        <tr><td>Q1 25</td><td>120</td><td>310</td><td>210</td></tr>
-        <tr><td>Q2 25</td><td>165</td><td>325</td><td>190</td></tr>
-        <tr><td>Q3 25</td><td>230</td><td>318</td><td>172</td></tr>
-        <tr><td>Q4 25</td><td>290</td><td>336</td><td>150</td></tr>
-        <tr><td>Q1 26</td><td>385</td><td>330</td><td>128</td></tr>
-        <tr><td>Q2 26</td><td>470</td><td>342</td><td>110</td></tr>
-      </table>
-    </div>
-    <p class="source">Bookings by channel, example data. data-chart="line"</p>
-  </section>
-
-  <section>
-    <h2>Grouped and stacked bars</h2>
-    <div class="cols fill">
-      <div class="chart" data-chart="bar">
-        <table>
-          <tr><th>Year</th><th>Online</th><th>Shop</th></tr>
-          <tr><td>2023</td><td>40</td><td>90</td></tr>
-          <tr><td>2024</td><td>65</td><td>84</td></tr>
-          <tr><td>2025</td><td>98</td><td>80</td></tr>
-        </table>
-      </div>
-      <div class="chart" data-chart="bar" data-stacked>
-        <table>
-          <tr><th>Year</th><th>Online</th><th>Shop</th></tr>
-          <tr><td>2023</td><td>40</td><td>90</td></tr>
-          <tr><td>2024</td><td>65</td><td>84</td></tr>
-          <tr><td>2025</td><td>98</td><td>80</td></tr>
-        </table>
-      </div>
-    </div>
-    <p class="source">Same example data twice. Add data-stacked when the total matters more than the parts.</p>
-  </section>
-
-  <section>
-    <h2>Doughnut for a few parts of a whole</h2>
-    <div class="cols wide-left fill">
-      <div class="chart" data-chart="doughnut" data-unit=" %">
-        <table>
-          <tr><th>Part</th><th>Share</th></tr>
-          <tr><td>Staff, 58 %</td><td>58</td></tr>
-          <tr><td>Rooms, 24 %</td><td>24</td></tr>
-          <tr><td>Travel, 11 %</td><td>11</td></tr>
-          <tr><td>Other, 7 %</td><td>7</td></tr>
-        </table>
-      </div>
-      <div class="center">
-        <h3>Chart beside text</h3>
-        <p>Four parts at most. With more, horizontal bars are easier to compare.</p>
-        <p class="source">Budget, example data</p>
-      </div>
-    </div>
-  </section>
-</section>
-
-<!-- ==================== DIAGRAMS ==================== -->
-
-<section>
-  <section id="diagrams" data-background-color="#ffe600">
-    <h1 class="bottom">Diagrams</h1>
-    <p class="lead" style="margin-top: 24px">Built with HTML and SVG, so they stay sharp and editable.</p>
-  </section>
-
-  <section>
-    <h2>Timeline</h2>
-    <ol class="timeline center">
-      <li><h3>January</h3><p>Interviews and first sketches</p></li>
-      <li><h3>March</h3><p>Prototype tested with users</p></li>
-      <li class="now"><h3>June</h3><p>Pilot in one region, we are here</p></li>
-      <li><h3>September</h3><p>Launch everywhere</p></li>
-    </ol>
-    <p class="source">class="now" marks the current point.</p>
-  </section>
-
-  <section>
-    <h2>Process</h2>
-    <div class="flow center">
-      <div><h3>Collect</h3><p class="small">Gather the raw data</p></div>
-      <div><h3>Check</h3><p class="small">Remove what is wrong</p></div>
-      <div class="now"><h3>Combine</h3><p class="small">Join the sources</p></div>
-      <div><h3>Publish</h3><p class="small">Share the result</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Project plan</h2>
-    <div class="gantt center" style="--n: 6">
-      <b>Work</b><b>Jan</b><b>Feb</b><b>Mar</b><b>Apr</b><b>May</b><b>Jun</b>
-      <span>Research</span><i style="--from: 1; --to: 2">12 interviews</i>
-      <span>Design</span><i style="--from: 2; --to: 3">Two rounds</i>
-      <span>Build</span><i class="now" style="--from: 3; --to: 5">Critical path</i>
-      <span>Test</span><i style="--from: 4; --to: 5">Pilot group</i>
-      <span>Launch</span><i style="--from: 6; --to: 6">All</i>
-    </div>
-    <p class="source">--from and --to are column numbers, --n is the number of columns.</p>
-  </section>
-
-  <section>
-    <h2>Drawing that builds up</h2>
-    <svg class="drawing fill" viewBox="0 0 1136 460" role="img" aria-label="Browser, server and database connected by arrows">
-      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1a1a19"/></marker></defs>
-      <g><rect x="0" y="140" width="250" height="150" fill="#e9e9e5"/><text x="28" y="205">Browser</text><text class="sub" x="28" y="235">shows the slides</text></g>
-      <g class="fragment" data-fragment-index="1">
-        <line x1="258" y1="215" x2="432" y2="215" stroke="#1a1a19" stroke-width="3" marker-end="url(#arrow)"/><text class="sub" x="306" y="200">request</text>
-        <rect x="443" y="140" width="250" height="150" fill="#ffe600"/><text x="471" y="205" style="fill: #1a1a19">Server</text><text class="sub" x="471" y="235" style="fill: #1a1a19">decides what to send</text>
-      </g>
-      <g class="fragment" data-fragment-index="2">
-        <line x1="701" y1="215" x2="875" y2="215" stroke="#1a1a19" stroke-width="3" marker-end="url(#arrow)"/><text class="sub" x="762" y="200">query</text>
-        <rect x="886" y="140" width="250" height="150" fill="#e9e9e5"/><text x="914" y="205">Database</text><text class="sub" x="914" y="235">keeps everything</text>
-      </g>
-      <g class="fragment" data-fragment-index="3"><path d="M1011 298V390H125V302" fill="none" stroke="#1a1a19" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/><text class="sub" x="510" y="378">answer</text></g>
-    </svg>
-    <p class="source">SVG groups with class="fragment".</p>
-  </section>
-
-  <section>
-    <h2>Line that draws itself</h2>
-    <svg class="drawing fill" viewBox="0 0 1136 440" role="img" aria-label="Curve rising slowly, then steeply">
-      <path d="M40 400H1110M40 400V20" fill="none" stroke="#1a1a19" stroke-width="3"/>
-      <path class="draw" pathLength="1" d="M40 380C400 370 560 350 700 240S960 60 1100 40" fill="none" stroke="#1a1a19" stroke-width="8"/>
-      <g class="fragment"><circle cx="700" cy="240" r="16" fill="#ffe600" stroke="#1a1a19" stroke-width="4"/><text x="735" y="262">This is where it takes off</text></g>
-      <text class="sub" x="1110" y="430" text-anchor="end">time</text>
-    </svg>
-    <p class="source">class="draw" and pathLength="1" on any SVG shape.</p>
-  </section>
-</section>
-
-<!-- ==================== FRAGMENTS ==================== -->
-
-<section>
-  <section id="fragments" data-background-color="#ffe600">
-    <h1 class="bottom">Step by step</h1>
-    <p class="lead" style="margin-top: 24px">Fragments appear, change or leave with each press of the arrow key.</p>
-  </section>
-
-  <section>
-    <h2>Appearing</h2>
-    <div class="cols">
-      <ul class="plain">
-        <li class="fragment">fragment</li>
-        <li class="fragment fade-up">fade-up</li>
-        <li class="fragment fade-left">fade-left</li>
-        <li class="fragment rise">rise (from this theme)</li>
-        <li class="fragment wipe">wipe (from this theme)</li>
-      </ul>
-      <ul class="plain">
-        <li class="fragment fade-in-then-out">fade-in-then-out</li>
-        <li class="fragment fade-in-then-semi-out">fade-in-then-semi-out</li>
-        <li class="fragment fade-out">fade-out</li>
-        <li class="fragment semi-fade-out">semi-fade-out</li>
-      </ul>
-    </div>
-    <p class="source bottom">Each line shows the effect named in it: class="fragment fade-up".</p>
-  </section>
-
-  <section>
-    <h2>Changing</h2>
-    <ul class="plain lead">
-      <li><span class="fragment mark">mark runs the marker over a phrase</span></li>
-      <li><span class="fragment strike">strike crosses it out</span></li>
-      <li><span class="fragment highlight-red">highlight-red changes the colour</span></li>
-      <li><span class="fragment highlight-current-blue">highlight-current-blue, only for this step</span></li>
-      <li><span class="fragment grow" style="display: inline-block; transform-origin: left">grow makes it larger</span></li>
-      <li><span class="fragment shrink" style="display: inline-block; transform-origin: left">shrink makes it smaller</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Order and nesting</h2>
-    <div class="cols three">
-      <div class="plane fragment" data-fragment-index="2"><h3>Second</h3><p>data-fragment-index="2"</p></div>
-      <div class="accent fragment" data-fragment-index="1"><h3>First</h3><p>data-fragment-index="1"</p></div>
-      <div class="plane fragment" data-fragment-index="2"><h3>Second too</h3><p>Same number, same moment</p></div>
-    </div>
-    <p style="margin-top: 40px"><span class="fragment fade-in" data-fragment-index="3"><span class="fragment highlight-red" data-fragment-index="4">Nest two fragments to appear first and change colour next.</span></span></p>
-  </section>
-
-  <section>
-    <h2>Pictures that replace each other</h2>
-    <div class="r-stack fill">
-      <figure class="fragment fade-out" data-fragment-index="0"><img src="assets/city.svg" alt="City"><figcaption>First picture</figcaption></figure>
-      <figure class="fragment current-visible" data-fragment-index="0"><img src="assets/tower.svg" alt="Tower"><figcaption>Second picture</figcaption></figure>
-      <figure class="fragment"><img src="assets/stairs.svg" alt="Stairs"><figcaption>Third picture, class="r-stack"</figcaption></figure>
-    </div>
-  </section>
-</section>
-
-<!-- ==================== MOTION ==================== -->
-
-<section>
-  <section id="motion" data-background-color="#ffe600">
-    <h1 class="bottom">Motion</h1>
-    <p class="lead" style="margin-top: 24px">Auto-animate moves matching elements from one slide to the next.</p>
-  </section>
-
-  <section data-auto-animate>
-    <h2>A shape becomes a layout</h2>
-    <div class="center" style="display: flex; gap: 24px; justify-content: center">
-      <div data-id="a" style="width: 120px; height: 120px; background: #1a1a19"></div>
-      <div data-id="b" style="width: 120px; height: 120px; background: #ffe600"></div>
-      <div data-id="c" style="width: 120px; height: 120px; background: #c9c9c3"></div>
-    </div>
-    <aside class="notes">Put data-auto-animate on both slides and give matching elements the same data-id.</aside>
-  </section>
-
-  <section data-auto-animate>
-    <h2>A shape becomes a layout</h2>
-    <div class="fill" style="display: flex; gap: 24px; align-items: flex-end">
-      <div data-id="a" style="width: 360px; height: 200px; background: #1a1a19"></div>
-      <div data-id="b" style="width: 360px; height: 480px; background: #ffe600"></div>
-      <div data-id="c" style="width: 360px; height: 320px; background: #c9c9c3"></div>
-    </div>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="list" data-auto-animate-restart>
-    <h2>Lists reorder</h2>
-    <ol class="lead">
-      <li data-id="l1">Write the slides</li>
-      <li data-id="l2">Choose the message</li>
-      <li data-id="l3">Rehearse aloud</li>
-    </ol>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="list">
-    <h2>Lists reorder</h2>
-    <ol class="lead">
-      <li data-id="l2"><mark>Choose the message</mark></li>
-      <li data-id="l1">Write the slides</li>
-      <li data-id="l3">Rehearse aloud</li>
-      <li>Cut a third of it</li>
-    </ol>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="zoom" data-auto-animate-restart>
-    <h2>From overview to detail</h2>
-    <div class="cols three center">
-      <div data-id="z1" class="plane"><h3>Reach</h3></div>
-      <div data-id="z2" class="accent"><h3>Trust</h3></div>
-      <div data-id="z3" class="plane"><h3>Growth</h3></div>
-    </div>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="zoom">
-    <div data-id="z2" class="accent fill">
-      <h3>Trust</h3>
-      <p class="lead">The middle card grew to fill the slide, and there is room for the detail. Go back one slide to shrink it again.</p>
-    </div>
-  </section>
-
-  <section data-transition="slide"><h2>Transition: slide</h2><p class="lead">The default in this template.</p></section>
-  <section data-transition="fade"><h2>Transition: fade</h2><p class="lead">data-transition="fade" is the calm choice.</p></section>
-  <section data-transition="convex"><h2>Transition: convex</h2><p class="lead">Slides sit on the outside of a drum.</p></section>
-  <section data-transition="concave"><h2>Transition: concave</h2><p class="lead">Slides sit on the inside.</p></section>
-  <section data-transition="zoom"><h2>Transition: zoom</h2><p class="lead">For one dramatic moment.</p></section>
-  <section data-transition="fade-in slide-out" data-transition-speed="slow"><h2>Different in and out</h2><p class="lead">data-transition="fade-in slide-out" data-transition-speed="slow"</p></section>
-</section>
-
-<!-- ==================== CODE ==================== -->
-
-<section>
-  <section id="code" data-background-color="#ffe600">
-    <h1 class="bottom">Code and maths</h1>
-    <p class="lead" style="margin-top: 24px">Highlighted, stepped through and typeset.</p>
-  </section>
-
-  <section>
-    <h2>Step through the lines</h2>
-    <pre><code class="language-python" data-trim data-line-numbers="|1-2|4-7|9">
-from collections import Counter
-import re
-
-def top_words(text, n=3):
-    """Return the n most frequent words."""
-    words = re.findall(r"\w+", text.lower())
-    return Counter(words).most_common(n)
-
-print(top_words("to be or not to be"))
-    </code></pre>
-    <p class="source bottom">data-line-numbers="|1-2|4-7|9" shows all lines first, then three steps.</p>
-  </section>
-
-  <section>
-    <h2>Code beside its result</h2>
-    <div class="cols">
-      <pre class="small-code"><code class="language-html" data-trim data-noescape><script type="text/template">
-<div class="cols">
-  <div class="accent">
-    <h3>Left</h3>
-  </div>
-  <div class="plane">
-    <h3>Right</h3>
-  </div>
+<section id="florenz" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#c9573a"/><g fill="#b5452c"><path d="M0 0H200V90H0ZM210 0H430V90H210ZM440 0H660V90H440ZM0 100H100V190H0ZM110 100H330V190H110ZM340 100H560V190H340ZM570 100H660V190H570Z"/><path d="M0 600H200V690H0ZM210 600H430V690H210ZM440 600H660V690H440Z"/></g><path d="M200 580V330C200 180 460 180 460 330V580Z" fill="#f6e3b8"/><path d="M236 580V340C236 226 424 226 424 340V580Z" fill="#4d1512"/><path d="M180 576H480V612H180Z" fill="#f6e3b8"/><path d="M250 250H410V206H250Z" fill="#f6e3b8"/><text x="330" y="240" text-anchor="middle" font-family="Caprasimo" font-size="32" fill="#4d1512">VINO</text><use href="#bild-glas" x="275" y="370" width="108" height="206"/></svg>
+  <div class="text"><h2>Die Weinfenster von Florenz</h2>
+    <p>In Florenz entdeckst du kleine Fenster in den Mauern alter Paläste. Ab 1559 durften adelige Familien dort ihren Wein direkt an der Straße verkaufen, und über 150 davon sind bis heute erhalten.</p>
+    <p>Du bestaunst so viele, dass dein Urlaub vorbei ist, bevor du nach dem Cacciata gefragt hast.</p>
 </div>
-      </script></code></pre>
-      <div class="cols" style="gap: 20px">
-        <div class="accent"><h3>Left</h3></div>
-        <div class="plane"><h3>Right</h3></div>
-      </div>
-    </div>
-    <p class="source bottom">Wrap HTML samples in &lt;script type="text/template"&gt; so you do not have to escape them.</p>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="code">
-    <h2>Code that grows</h2>
-    <pre data-id="grow"><code class="language-js" data-trim data-line-numbers>
-const total = items.length;
-    </code></pre>
-  </section>
-
-  <section data-auto-animate data-auto-animate-id="code">
-    <h2>Code that grows</h2>
-    <pre data-id="grow"><code class="language-js" data-trim data-line-numbers>
-const open = items.filter((item) => !item.done);
-const total = items.length;
-
-console.log(`${open.length} of ${total} left`);
-    </code></pre>
-    <p class="source bottom">data-auto-animate on both slides and the same data-id on the pre tags.</p>
-  </section>
-
-  <section>
-    <h2>Formulas</h2>
-    <p>Write LaTeX between <code>\(</code> and <code>\)</code>, as in \(e^{i\pi} + 1 = 0\), or as a block:</p>
-    <div style="font-size: 38px; margin: 36px 0">
-      \[ f(x) = \frac{1}{\sigma\sqrt{2\pi}} \, e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \]
-    </div>
-    <div class="fragment" style="font-size: 38px">
-      \[ \int_{-\infty}^{\infty} f(x)\,dx = 1 \]
-    </div>
-  </section>
 </section>
 
-<!-- ==================== BACKGROUNDS ==================== -->
-
-<section>
-  <section id="backgrounds" data-background-color="#ffe600">
-    <h1 class="bottom">Backgrounds and media</h1>
-    <p class="lead" style="margin-top: 24px">This yellow is data-background-color.</p>
-  </section>
-
-  <section class="dark" data-background-color="#1a1a19">
-    <h2>Dark slide</h2>
-    <p class="lead">Add <code>class="dark"</code> with a dark background and every colour in the theme adapts.</p>
-    <table style="margin-top: 36px">
-      <thead><tr><th>Element</th><th>On dark</th></tr></thead>
-      <tbody><tr><th>Rules</th><td>Lighter grey</td></tr><tr class="hit"><th>Accent</th><td>Unchanged</td></tr></tbody>
-    </table>
-  </section>
-
-  <section data-background-gradient="linear-gradient(to bottom, #fff27a, #ffe600 55%, #d6bf00)">
-    <h2>Gradient</h2>
-    <p class="lead">data-background-gradient takes any CSS gradient.</p>
-  </section>
-
-  <section class="dark" data-background-image="assets/stairs.svg" data-background-opacity="0.35" data-background-color="#1a1a19">
-    <h2 class="bottom">Dimmed picture</h2>
-    <p class="lead">data-background-opacity="0.35" over a dark colour lets text sit straight on the image.</p>
-  </section>
-
-  <section data-background-video="assets/blocks.webm" data-background-video-loop data-background-video-muted>
-    <div class="panel bottom">
-      <h2>Video background</h2>
-      <p>Loops without sound. Keep the file small, because it lives in the repository.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Video in the slide</h2>
-    <video class="fill" src="assets/blocks.webm" controls muted loop playsinline data-autoplay style="align-self: flex-start; background: #bdbdb7"></video>
-    <p class="source" style="margin-top: 12px">data-autoplay starts it when the slide opens and stops it when you leave.</p>
-  </section>
-
-  <section data-background-iframe="demo/blocks.html" data-background-interactive>
-    <div class="panel bottom">
-      <h2>Live page</h2>
-      <p>Move the pointer over the blocks. Any web page that allows embedding can sit here.</p>
-    </div>
-  </section>
+<section id="arno" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#ffc48a"/><circle cx="560" cy="80" r="46" fill="#fff0b8"/><path d="M430 170V80l28-46 28 46v90Z" fill="#d98a5c"/><path d="M458 34V8M448 18h20" stroke="#7b4a2c" stroke-width="5"/><path d="M400 180C480 120 580 130 660 150V300H400Z" fill="#8fae3c"/><path d="M0 130L300 90 600 170V600H0Z" fill="#dcb27a"/><path d="M0 130L300 90 600 170V150L300 62 0 106Z" fill="#a5512f"/><g fill="#c99a60"><path d="M20 180h60v26H20ZM500 220h70v26h-70ZM30 540h70v26H30ZM470 540h80v26h-80Z"/></g><path d="M0 590H660V720H0Z" fill="#4c9a97"/><path d="M40 630h130M250 660h170M470 624h120M110 692h110" stroke="#a9d6cb" stroke-width="7" stroke-linecap="round"/><rect x="50" y="200" width="500" height="350" rx="8" fill="#fdfbe6"/><g font-family="Hanken Grotesk" font-weight="600" font-size="28" fill="#17301f" text-anchor="middle"><text x="300.0" y="259.4">Qui la famiglia Castellani</text><text x="300.0" y="303.4">faceva il suo vino.</text><text x="300.0" y="347.4">Il 4 novembre 1966 l’Arno entrò</text><text x="300.0" y="391.4">in cantina e portò via tutto.</text><text x="300.0" y="435.4">Oggi il vino nasce in collina.</text><text x="300.0" y="479.4">Salite dietro la chiesa.</text><text x="300.0" y="523.4">La strada lungo il fiume è chiusa.</text></g></svg>
+  <div class="text"><h2>Die Tafel am Fluss</h2>
+    <p>In Montecalvoli findest du den alten Keller der Familie direkt am Fluss. Die Tür ist verschlossen, aber an der Mauer hängt eine Tafel.</p>
+    <p>Leider verstehst du kein Italienisch. Was könnte dort stehen, und wohin gehst du?</p>
+    <nav><a href="#sperrung">Die Straße am Fluss entlang</a><a href="#hang">Den Weg hinter der Kirche hinauf</a><a href="#nachbar">An der Kellertür klopfen</a></nav></div>
+  <aside class="notes">A = verloren. B = weiter. C = kleiner Umweg, danach geht es weiter. Übersetzung: Hier machte die Familie Castellani ihren Wein. Am 4. November 1966 drang der Arno in den Keller ein und nahm alles mit. Heute entsteht der Wein in den Hügeln. Geht hinter der Kirche hinauf. Die Straße am Fluss ist gesperrt. (Die Tafel ist erfunden, das Hochwasser und der zerstörte Keller nicht.)</aside>
 </section>
 
-<!-- ==================== PRESENTING ==================== -->
-
-<section>
-  <section id="presenting" data-background-color="#ffe600">
-    <h1 class="bottom">Presenting</h1>
-    <p class="lead" style="margin-top: 24px">What to know on the day.</p>
-  </section>
-
-  <section>
-    <h2>Keyboard</h2>
-    <div class="cols">
-      <table>
-        <tr><td><kbd>Space</kbd></td><td>Next step</td></tr>
-        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next topic</td></tr>
-        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Within a topic</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>Overview of all slides</td></tr>
-        <tr><td><kbd>S</kbd></td><td>Speaker view with notes</td></tr>
-      </table>
-      <table>
-        <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
-        <tr><td><kbd>B</kbd></td><td>Black screen</td></tr>
-        <tr><td><kbd>G</kbd></td><td>Go to a slide number</td></tr>
-        <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></td><td>Search</td></tr>
-        <tr><td><kbd>Alt</kbd> + click</td><td>Zoom in (Ctrl on Linux)</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <h2>Speaker notes</h2>
-    <p class="lead">Press <kbd>S</kbd> to open a second window with your notes, the next slide and a timer.</p>
-    <pre style="margin-top: 32px"><code class="language-html" data-trim><script type="text/template">
-<aside class="notes">
-  Pause here. Ask who has tried this.
-</aside>
-    </script></code></pre>
-    <aside class="notes">These are the notes for this slide. The audience does not see them.</aside>
-  </section>
-
-  <section data-autoslide="4000">
-    <h2>Slides that advance alone</h2>
-    <p class="lead">This one moves on after four seconds: <code>data-autoslide="4000"</code>.</p>
-    <p>The round button at the bottom pauses it.</p>
-  </section>
-
-  <section>
-    <h2>Save as PDF</h2>
-    <ol class="lead">
-      <li>Open the deck with <code>?view=print</code> after the address, before any #</li>
-      <li>Print from Chrome and choose “Save as PDF”</li>
-      <li>Set margins to none and switch background graphics on</li>
-    </ol>
-    <p class="bottom"><a href="?view=print" target="_blank">Open the print view of this deck</a></p>
-  </section>
+<section id="sperrung" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#a92a1d"/><path d="M0 250C200 200 440 230 660 190V420H0Z" fill="#7a1f18"/><path d="M0 720L230 300H340L420 720Z" fill="#5a4a48"/><path d="M285 320V350M284 380V420M280 460V510" stroke="#fbe9c9" stroke-width="8"/><path d="M0 470C160 440 300 480 660 450V720H0Z" fill="#2f6f78"/><g transform="translate(170 340) rotate(9)"><path d="M10 130V90Q12 70 40 66L74 20Q82 8 100 8H200Q216 8 226 22L256 66Q300 70 304 96V130Z" fill="#f2c230"/><path d="M86 64L108 26H148V64ZM160 26H200L226 64H160Z" fill="#fbe9c9"/></g><path d="M0 500C160 470 300 510 660 480V720H0Z" fill="#3d8790"/><path d="M60 570h120M260 600h170M480 560h110M120 650h150" stroke="#a9d6cb" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="text"><h2>Eine Straße, die im Arno endet</h2>
+    <p>Auf der Tafel stand, dass die Straße am Fluss gesperrt ist. Das merkst du erst, als sie im Wasser endet und dein Mietwagen gleich mit.</p>
+    <p>Bis der Abschleppdienst kommt, ist es dunkel, und am nächsten Tag geht dein Flug nach Hause.</p>
+</div>
 </section>
 
-<section id="end" class="dark" data-background-color="#1a1a19">
-  <h1 class="bottom">Start your own</h1>
-  <p class="lead" style="margin-top: 28px">Run <code>bash scripts/new-presentation.sh my-talk "My talk"</code> to get a new branch with a short starter deck.</p>
-  <p style="margin-top: 20px"><a href="starter.html">See the starter deck</a></p>
+<section id="nachbar" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#ffc48a"/><circle cx="560" cy="80" r="46" fill="#fff0b8"/><path d="M430 170V80l28-46 28 46v90Z" fill="#d98a5c"/><path d="M458 34V8M448 18h20" stroke="#7b4a2c" stroke-width="5"/><path d="M400 180C480 120 580 130 660 150V300H400Z" fill="#8fae3c"/><path d="M0 130L300 90 600 170V600H0Z" fill="#dcb27a"/><path d="M0 130L300 90 600 170V150L300 62 0 106Z" fill="#a5512f"/><g fill="#c99a60"><path d="M20 180h60v26H20ZM500 220h70v26h-70ZM30 540h70v26H30ZM470 540h80v26h-80Z"/></g><path d="M330 250H500V400H330Z" fill="#7b4a2c"/><path d="M344 264H486V386H344Z" fill="#3a4a4a"/><g transform="translate(0 0)"><svg x="344" y="264" width="142" height="122" viewBox="344 264 142 122"><g style="--lang:0;--haar:#c9ccd2;--hemd:#2f7d8a;--haut:#e9b48c"><use href="#bild-du" x="365" y="268" width="100" height="133"/></g></svg></g><path d="M270 250H330V400H270ZM500 250H560V400H500Z" fill="#5f8f38"/><path d="M280 272h40M280 296h40M280 320h40M280 344h40M280 368h40M510 272h40M510 296h40M510 320h40M510 344h40M510 368h40" stroke="#3f6b2a" stroke-width="5"/><path d="M70 590V320Q70 240 145 240T220 320V590Z" fill="#7b4a2c"/><path d="M108 260V590M145 244V590M182 260V590" stroke="#5a3a28" stroke-width="5"/><circle cx="202" cy="440" r="8" fill="#f2c230"/><path d="M0 590H660V720H0Z" fill="#4c9a97"/><path d="M40 630h130M250 660h170M470 624h120M110 692h110" stroke="#a9d6cb" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="text"><h2>Der Nachbar am Fenster</h2>
+    <p>Im Keller antwortet niemand, aber nebenan öffnet ein Nachbar das Fenster. Er erzählt dir, dass die Familie nach einem Hochwasser in den Hügeln weitergemacht hat.</p>
+    <p>Dann zeigt er auf den Weg hinter der Kirche.</p>
+    <nav><a href="#hang">Den Weg hinter der Kirche hinaufgehen</a></nav></div>
+</section>
+
+<section id="hang" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-huegel" x="0" y="0" width="660" height="720"/><use href="#bild-k-reben" x="0" y="480" width="660" height="260"/><use href="#bild-keiler-seite" x="210" y="370" width="330" height="227"/><g style="--beere:#d9b23c"><use href="#bild-traube" x="505" y="440" width="50" height="74"/></g><use href="#bild-k-reben" x="-160" y="560" width="660" height="260"/></svg>
+  <div class="text"><h2>Der Weg in die Hügel</h2>
+    <p>Auf der Tafel stand, dass der Arno 1966 den Keller zerstört hat und der Wein seitdem in den Hügeln entsteht. Der Weg hinter der Kirche führt dich zu einem Weinberg mit Blick aufs Meer.</p>
+    <p>Zwischen den Reben steht ein großer Keiler. Er beschnuppert jede Traube, lässt die meisten hängen und frisst nur wenige.</p>
+    <nav><a href="#verjagt">Ihn verscheuchen, bevor er die Ernte frisst</a><a href="#ottavio">Stehen bleiben und ihm zusehen</a></nav></div>
+  <aside class="notes">A = verloren. B = weiter.</aside>
+</section>
+
+<section id="verjagt" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#e8694a"/><circle cx="470" cy="260" r="90" fill="#ffc48a"/><path d="M0 420C200 350 440 400 660 360V720H0Z" fill="#a92a1d"/><use href="#bild-keiler-seite" x="380" y="300" width="200" height="138"/><path d="M0 540C200 480 440 520 660 500V720H0Z" fill="#7a1f18"/><use href="#bild-du-traurig" x="120" y="330" width="200" height="267"/><g stroke="#4d1512" stroke-width="12" fill="none" stroke-linecap="round"><path d="M400 700V570M400 620l-40-30M400 610l44-34M560 700V580M560 630l-36-30M560 610l40-30"/></g></svg>
+  <div class="text"><h2>Eine Ernte ohne Hüter</h2>
+    <p>Der Keiler läuft davon. Erst danach erzählt dir ein Winzer, dass sich hier alle nach ihm richten, weil er nur Trauben frisst, die wirklich reif sind.</p>
+    <p>Nun weiß niemand, wann die Lese beginnen soll, und keiner möchte dir mehr einen Wein verkaufen.</p>
+</div>
+</section>
+
+<section id="ottavio" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-huegel" x="0" y="0" width="660" height="720"/><use href="#bild-k-reben" x="0" y="330" width="660" height="260"/><g class="atmen"><use href="#bild-keiler" x="105" y="270" width="440" height="467"/></g><use href="#bild-k-reben" x="-330" y="600" width="660" height="260"/><use href="#bild-k-reben" x="400" y="610" width="660" height="260"/></svg>
+  <div class="text"><h2>Ottavio, der Hüter des Weinbergs</h2>
+    <p>Der Keiler spricht dich zu deiner Überraschung an. Er heißt Ottavio und hütet diesen Weinberg. Weil er nur reife Trauben frisst, wissen die Winzer durch ihn, wann die Lese beginnt.</p>
+    <p>„In den Keller nehme ich nur neugierige Leute mit“, sagt er. „Deshalb habe ich drei Fragen an euch alle, und es gibt einen kleinen Preis zu gewinnen.“</p>
+    <nav><a href="#quiz1">Zu Ottavios Fragen</a></nav></div>
+  <aside class="notes">Jetzt den kleinen Preis bereithalten. Alle stehen auf. Fakt: Die Wildschweine, die nur reife Trauben fressen, sind eine Legende der Marke Cacciata.</aside>
+</section>
+
+<section id="quiz1" class="lese quiz" data-richtig="1">
+  <p class="hinweis">Frage 1 von 3. Steht bitte alle auf. Wer falsch liegt, setzt sich hin.</p>
+  <h2>Wie viele Trauben braucht man ungefähr für eine Flasche Wein?</h2>
+  <div class="antworten"><button>Ein halbes Kilo</button><button>Gut ein Kilo</button><button>Drei Kilo</button></div>
+  <p class="erklaerung">Es sind etwa 1 bis 1,2 Kilogramm, je nachdem, wie stark die Trauben gepresst werden.</p>
+  <svg class="fragender" viewBox="0 0 320 340" aria-hidden="true"><use href="#bild-keiler" x="0" y="0" width="320" height="340"/></svg>
+  <nav><a href="#quiz2">Nächste Frage</a></nav>
+  <aside class="notes">Richtig ist B. Quelle: Decanter.</aside>
+</section>
+
+<section id="quiz2" class="lese quiz" data-richtig="1">
+  <p class="hinweis">Frage 2 von 3. Wer noch steht, rät weiter.</p>
+  <h2>Worauf wachsen fast alle europäischen Weinreben?</h2>
+  <div class="antworten"><button>Auf Wurzeln von Olivenbäumen</button><button>Auf Wurzeln amerikanischer Reben</button><button>Auf ihren eigenen Wurzeln</button></div>
+  <p class="erklaerung">Im 19. Jahrhundert zerstörte die Reblaus die meisten Weinberge in Europa. Den Wurzeln amerikanischer Reben schadet sie kaum.</p>
+  <svg class="fragender" viewBox="0 0 320 340" aria-hidden="true"><use href="#bild-keiler" x="0" y="0" width="320" height="340"/></svg>
+  <nav><a href="#quiz3">Letzte Frage</a></nav>
+  <aside class="notes">Richtig ist B. Die Reblaus kam aus Nordamerika und vernichtete ab etwa 1860 rund drei Viertel des europäischen Weinbaus. Quelle: ZDFheute.</aside>
+</section>
+
+<section id="quiz3" class="lese quiz" data-richtig="0">
+  <p class="hinweis">Frage 3 von 3. Alle, die noch stehen, schätzen. Steht niemand mehr, schätzen alle.</p>
+  <h2>Wie viele Jahre braucht ein neu gepflanzter Weinstock ungefähr bis zur ersten richtigen Ernte?</h2>
+  <div class="antworten"><button>Auflösung zeigen</button></div>
+  <p class="erklaerung">Es dauert etwa drei Jahre, denn vorher trägt ein junger Weinstock nur sehr wenige Trauben. Wer am nächsten dran ist, gewinnt den Preis.</p>
+  <svg class="fragender" viewBox="0 0 320 340" aria-hidden="true"><use href="#bild-keiler" x="0" y="0" width="320" height="340"/></svg>
+  <nav><a href="#fasswahl">Mit Ottavio in den Keller</a></nav>
+  <aside class="notes">Antwort: etwa drei Jahre. Stichfrage bei Gleichstand: Wie viele Flaschen Wein passen in ein Barrique, also ein kleines Eichenfass? Es sind 300, denn es fasst 225 Liter. Quelle: Wein-Plus-Glossar.</aside>
+</section>
+
+<section id="fasswahl" class="keller">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-keller" x="0" y="0" width="660" height="720"/><use href="#bild-fass" x="165" y="350" width="240" height="277"/><use href="#bild-fass" x="12" y="480" width="96" height="111"/><use href="#bild-fass" x="62" y="530" width="110" height="127"/><use href="#bild-tank" x="410" y="350" width="190" height="294"/></svg>
+  <div class="text"><h2>Fass oder Tank?</h2>
+    <p>Ottavio führt dich in den Weinkeller. Dort stehen kleine neue Eichenfässer, ein großes altes Holzfass und ein schlichter Tank aus Metall.</p>
+    <p>„Eine Sache möchte ich noch von dir wissen“, sagt er. „Du hast den Cacciata bei Assunta getrunken. Wo ist er wohl gereift?“</p>
+    <nav><a href="#holz">In einem neuen Eichenfass</a><a href="#holz">Im großen alten Holzfass</a><a href="#keller">Im Tank, ganz ohne Holz</a></nav></div>
+  <aside class="notes">A und B = verloren. C = weiter. Fakt: Der Cacciata wird weder im Barrique noch in einem anderen Holzfass ausgebaut.</aside>
+</section>
+
+<section id="holz" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#4d1512"/><path d="M0 600H660V720H0Z" fill="#2a0c0a"/><use href="#bild-fass" x="60" y="180" width="390" height="450"/><g transform="translate(470 380)"><use href="#bild-glas" x="0" y="0" width="120" height="230"/></g></svg>
+  <div class="text"><h2>Kein Wein für das Holzfass</h2>
+    <p>Im Holzfass bekommt Wein oft einen Geschmack von Vanille und Holz. Assuntas Wein war dagegen frisch und fruchtig, weil der Cacciata nie in einem Fass gelagert wird.</p>
+    <p>Ottavio ist enttäuscht, dass dir das nicht aufgefallen ist, und schließt den Keller wieder ab.</p>
+</div>
+</section>
+
+<section id="keller" class="keller">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-keller" x="0" y="0" width="660" height="720"/><use href="#bild-fass" x="20" y="400" width="225" height="260"/><g transform="translate(462 490)"><g fill="#5f9a3c"><circle cx="30" cy="50" r="30"/><circle cx="70" cy="26" r="34"/><circle cx="108" cy="54" r="30"/><circle cx="70" cy="66" r="34"/></g><path d="M8 84H132L118 176H22Z" fill="#c9573a"/><path d="M2 74H138V98H2Z" fill="#dd6c4c"/></g><g transform="rotate(-1.5 330 260)"><rect x="130" y="40" width="410" height="375" rx="8" fill="#fdfbe6"/><g font-family="Hanken Grotesk" font-weight="600" font-size="27" fill="#2b1328" text-anchor="middle"><text x="335.0" y="96.7">Cari amici,</text><text x="335.0" y="138.7">il Cacciata non è più qui,</text><text x="335.0" y="180.7">è già a Pontedera.</text><text x="335.0" y="222.7">Le chiavi della Vespa sono</text><text x="335.0" y="264.7">sotto il vaso di basilico.</text><text x="335.0" y="306.7">Non aprite la botte grande:</text><text x="335.0" y="348.7">è aceto!</text><text x="335.0" y="390.7">Torno lunedì.  Piero</text></g><circle cx="335" cy="58" r="9" fill="#d8412f"/></g></svg>
+  <div class="text"><h2>Der Zettel im Keller</h2>
+    <p>Das war richtig, denn der Cacciata wird nie im Fass gelagert und bleibt dadurch so frisch. Der Tank ist aber leer, und Piero, der Kellermeister, ist nicht da. An der Wand hängt nur ein Zettel von ihm.</p>
+    <p>Ottavio kann zwar sprechen, aber leider nicht lesen. Was machst du?</p>
+    <nav><a href="#aceto">Das große Fass anzapfen</a><a href="#pontedera">Unter dem Basilikumtopf nachsehen</a><a href="#warten">Hier auf Piero warten</a></nav></div>
+  <aside class="notes">A und C = verloren. B = weiter. Übersetzung: Liebe Freunde, der Cacciata ist nicht mehr hier, er ist schon in Pontedera. Die Schlüssel der Vespa liegen unter dem Basilikumtopf. Öffnet das große Fass nicht, das ist Essig! Ich komme am Montag zurück. Piero</aside>
+</section>
+
+<section id="aceto" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#4d1512"/><path d="M0 600H660V720H0Z" fill="#2a0c0a"/><use href="#bild-fass" x="40" y="190" width="350" height="404"/><rect x="125" y="350" width="180" height="70" fill="#fdfbe6"/><text x="215" y="399" text-anchor="middle" font-family="Caprasimo" font-size="42" fill="#4d1512">Aceto</text><use href="#bild-du-traurig" x="420" y="330" width="190" height="253"/></svg>
+  <div class="text"><h2>Aceto heißt Essig</h2>
+    <p>Piero hatte davor gewarnt, das große Fass zu öffnen, weil darin Essig lagert. Leider merkst du das erst nach einem sehr großen Schluck.</p>
+    <p>An diesem Tag schmeckst du nichts mehr, und am nächsten geht dein Flug nach Hause.</p>
+</div>
+</section>
+
+<section id="warten" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#4d1512"/><path d="M0 600H660V720H0Z" fill="#2a0c0a"/><g transform="translate(200 90)"><rect width="260" height="190" fill="#fdfbe6"/><path d="M0 0H260V52H0Z" fill="#d8412f"/><text x="130" y="38" text-anchor="middle" font-family="Caprasimo" font-size="30" fill="#fff">Venerdì</text><text x="130" y="156" text-anchor="middle" font-family="Caprasimo" font-size="96" fill="#4d1512">18</text></g><use href="#bild-keiler" x="50" y="330" width="270" height="287"/><use href="#bild-du-traurig" x="380" y="350" width="180" height="240"/><path d="M0 600H660V720H0Z" fill="#2a0c0a"/></svg>
+  <div class="text"><h2>Piero kommt am Montag</h2>
+    <p>Auf dem Zettel stand, dass Piero erst am Montag zurückkommt. Heute ist Freitag, und dein Flug geht am Sonntag.</p>
+    <p>Du verbringst zwei ruhige Tage mit Ottavio im Keller und fliegst danach ohne Flasche nach Hause.</p>
+</div>
+</section>
+
+<section id="pontedera" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#ffc48a"/><circle cx="480" cy="170" r="70" fill="#fff0b8"/><g fill="#d98a5c"><path d="M0 470V300H80V250H150V330H220V200H250L270 160 290 200H320V340H400V280H480V340H560V300H660V470Z"/></g><g fill="#fff0b8" opacity=".7"><path d="M24 330h22v34H24ZM100 280h22v34h-22ZM176 360h22v34h-22ZM258 230h22v34h-22ZM344 370h22v34h-22ZM420 310h22v34h-22ZM500 370h22v34h-22ZM590 330h22v34h-22Z"/></g><path d="M0 460C200 430 440 440 660 460V720H0Z" fill="#8fae3c"/><path d="M0 600H660V720H0Z" fill="#6b6a62"/><path d="M20 662H110M190 662H280M360 662H450M530 662H620" stroke="#f0f5d2" stroke-width="8"/><g class="tucker"><use href="#bild-du" x="195" y="215" width="150" height="200"/><use href="#bild-vespa" x="90" y="345" width="430" height="305"/></g></svg>
+  <div class="text"><h2>Mit der Vespa nach Pontedera</h2>
+    <p>Auf dem Zettel stand, dass der Cacciata schon in Pontedera ist und die Schlüssel der Vespa unter dem Basilikum liegen. In Pontedera wurden früher Flugzeuge gebaut, bis das Werk im Krieg zerstört wurde. Danach entstand dort 1946 die erste Vespa.</p>
+    <p>In der Abfüllung erfährst du, dass die letzte Kiste gerade an Assuntas Trattoria geliefert wurde.</p>
+    <nav><a href="#assunta">Zurück zu Assunta fahren</a></nav></div>
+  <aside class="notes">Fakt: Der Cacciata wird in Pontedera in der Provinz Pisa abgefüllt.</aside>
+</section>
+
+<section id="assunta" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-raum" x="0" y="0" width="660" height="720"/><use href="#bild-nonna" x="50" y="220" width="270" height="354"/><use href="#bild-flasche" x="420" y="300" width="56" height="187"/><use href="#bild-flasche" x="482" y="300" width="56" height="187"/><use href="#bild-flasche" x="544" y="300" width="56" height="187"/><path d="M400 420H620V540H400Z" fill="#b98046"/><path d="M400 460H620M400 500H620" stroke="#8a5a2c" stroke-width="7"/><use href="#bild-k-tisch" x="0" y="530" width="660" height="200"/></svg>
+  <div class="text"><h2>Zurück in der Trattoria</h2>
+    <p>Assunta lacht, denn die Kiste steht schon bei ihr. Sie hätte dich gern angerufen, aber du hattest ihr keine Nummer dagelassen.</p>
+    <p>„Du bekommst eine Flasche, wenn du etwas über den Wein gelernt hast“, sagt sie. „Warum ist er ausgerechnet den Wildschweinen gewidmet?“</p>
+    <nav><a href="#ragout">Weil Wildschwein am besten dazu schmeckt</a><a href="#wappen">Weil eines im Wappen der Familie ist</a><a href="#geschenk">Weil sie nur die reifen Trauben fressen</a></nav></div>
+  <aside class="notes">A und B = verloren. C = weiter.</aside>
+</section>
+
+<section id="ragout" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#b5301f"/><circle cx="330" cy="340" r="260" fill="#c93a27"/><path d="M0 560H660V720H0Z" fill="#7a1f18"/><use href="#bild-topf" x="90" y="240" width="400" height="333"/><use href="#bild-glas" x="500" y="390" width="90" height="172"/></svg>
+  <div class="text"><h2>Das falsche Gericht</h2>
+    <p>Ein kräftiges Wildschweinragout würde den frischen Weißwein völlig überdecken. Er passt besser zu Fisch, Pasta oder Geflügel.</p>
+    <p>Außerdem sitzt Ottavio am Nebentisch und hat alles gehört. Er nimmt die ganze Kiste wieder mit.</p>
+</div>
+</section>
+
+<section id="wappen" class="tod">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#b5301f"/><circle cx="330" cy="360" r="280" fill="#c93a27"/><path d="M130 130H530V380C530 500 440 580 330 620 220 580 130 500 130 380Z" fill="#f2c230"/><path d="M156 156H504V380C504 484 428 554 330 590 232 554 156 484 156 380Z" fill="#fdfbe6"/><use href="#bild-keiler-seite" x="180" y="230" width="300" height="206"/><path d="M170 470L490 170" stroke="#d8412f" stroke-width="22" stroke-linecap="round"/></svg>
+  <div class="text"><h2>Ein erfundenes Wappen</h2>
+    <p>Ein Wappen mit einem Wildschwein hast du unterwegs nirgends gesehen, und Assunta merkt, dass du geraten hast.</p>
+    <p>Sie stellt die Flasche zurück in die Kiste.</p>
+</div>
+</section>
+
+<section id="geschenk" class="lese">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bild-k-raum" x="0" y="0" width="660" height="720"/><use href="#bild-nonna" x="190" y="190" width="270" height="354"/><use href="#bild-k-tisch" x="0" y="500" width="660" height="200"/><use href="#bild-fisch" x="30" y="480" width="400" height="226"/><use href="#bild-flasche" x="480" y="270" width="110" height="367"/></svg>
+  <div class="text"><h2>Eine Familie, die weitermacht</h2>
+    <p>Assunta nickt und erzählt dir den Rest. Nach dem Hochwasser verlor die Familie Castellani 1982 durch einen Brand beinahe alles und fing noch einmal an. Seit 2011 gibt es den Cacciata, dessen Name vom italienischen Wort für jagen kommt.</p>
+    <p>Dann stellt sie Fisch und Pasta auf den Tisch, weil beides gut dazu passt, und gibt dir eine Flasche mit.</p>
+    <nav><a href="#feier">Mit der Flasche zur Silvesterfeier</a></nav></div>
+</section>
+
+<section id="feier" class="nacht">
+  <svg class="bild" viewBox="0 0 660 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="660" height="720" fill="#7a3f4d"/><rect x="70" y="50" width="500" height="270" fill="#f6e3b8"/><rect x="86" y="66" width="468" height="238" fill="#0c2b33"/><path d="M86 304V250h50v-30h50v40h60v-60h44v50h70v-26h60v46h50v-40h84v70Z" fill="#17494a"/><g class="funkel" stroke="#d5e04d" stroke-width="8" stroke-linecap="round" fill="none"><path d="M200 80v28M200 172v28M140 140h28M232 140h28M158 98l20 20M222 118l20-20M158 182l20-20M222 162l20 20"/></g><g class="spaeter"><g class="funkel" stroke="#ff9a76" stroke-width="8" stroke-linecap="round" fill="none"><path d="M420 70v28M420 162v28M360 130h28M452 130h28M378 88l20 20M442 108l20-20M378 172l20-20M442 152l20 20"/></g></g><path d="M320 66V304" stroke="#f6e3b8" stroke-width="12"/><g style="--lang:0;--haar:#2b1d18;--hemd:#2f7d8a;--haut:#c98d62"><use href="#bild-du" x="20" y="300" width="150" height="200"/></g><g style="--lang:1;--haar:#d9a441;--hemd:#8fae3c;--haut:#f6cba8"><use href="#bild-du" x="470" y="290" width="155" height="207"/></g><use href="#bild-du" x="335" y="320" width="150" height="200"/><g style="--lang:1;--haar:#8a8f98;--hemd:#f2c230;--haut:#f2bd96"><use href="#bild-du" x="170" y="330" width="150" height="200"/></g><path d="M0 560H660V720H0Z" fill="#fdfbe6"/><path d="M0 560H660" stroke="#d9c9a0" stroke-width="10"/><use href="#bild-flasche" x="285" y="400" width="90" height="300"/><g style="--stiel:#a9bdb8"><use href="#bild-glas" x="70" y="530" width="64" height="123"/><use href="#bild-glas" x="185" y="530" width="64" height="123"/><use href="#bild-glas" x="420" y="530" width="64" height="123"/><use href="#bild-glas" x="535" y="530" width="64" height="123"/></g></svg>
+  <div class="text"><h2>Auf der Feier</h2>
+    <p>Drei Monate später erzählst du deinen Freunden vom Hochwasser am Arno, von Pieros Zettel und von der Fahrt mit der Vespa.</p>
+    <p>Den sprechenden Keiler glaubt dir vermutlich niemand. Die Flasche steht aber wirklich auf dem Tisch, und jetzt möchten alle probieren.</p>
+    <nav><a href="#steckbrief">Den Wein einschenken</a></nav></div>
+</section>
+
+<section id="steckbrief" class="nacht brief">
+  <svg class="bild" viewBox="0 0 440 720" aria-hidden="true"><rect width="440" height="720" fill="#f2c230"/><use href="#bild-flasche" x="125" y="45" width="190" height="633"/></svg>
+  <div class="rechts"><h2>Der Cacciata im Überblick</h2>
+    <table><tbody>
+      <tr><th>Wein</th><td>Vermentino di Toscana IGT, trocken</td></tr>
+      <tr><th>Name</th><td>Von <i>cacciare</i>, jagen, nach der Jagdtradition der Toskana</td></tr>
+      <tr><th>Familie</th><td>Castellani, seit 1903 im Weinbau, heute in Pontedera</td></tr>
+      <tr><th>Traube</th><td>Vermentino, auch als Pigato oder Favorita bekannt</td></tr>
+      <tr><th>Duft</th><td>Limette, Pfirsich und frisches Gras</td></tr>
+      <tr><th>Geschmack</th><td>Fruchtig, frisch, etwas mineralisch und leicht würzig</td></tr>
+      <tr><th>Werte</th><td>12 % vol., 3,5 g/l Restzucker, ohne Holz ausgebaut</td></tr>
+      <tr><th>Passt zu</th><td>Fisch, Pasta und Geflügel oder als Aperitif</td></tr>
+      <tr><th>Legende</th><td>Wildschweine fressen nur die reifen Trauben und zeigen so den Beginn der Lese an.</td></tr>
+    </tbody></table>
+    <nav><a href="#titel" data-neu>Noch einmal von vorn</a></nav></div>
+  <aside class="notes">Quellen: Winzerwelt (Wein), Bronco Wine Company (Wildschwein-Legende, seit 2011, Winzer Piergiorgio Castellani), italianwines.co.uk (Familiengeschichte, 1966, 1982), Wikipedia (Rebsorte), italia.it und Focus.it (Vespa).</aside>
 </section>
 
 </div>
 </div>
 
 <script src="vendor/reveal/reveal.js"></script>
-<script src="vendor/reveal/plugin/markdown.js"></script>
-<script src="vendor/reveal/plugin/highlight.js"></script>
-<script src="vendor/reveal/plugin/math.js"></script>
 <script src="vendor/reveal/plugin/notes.js"></script>
-<script src="vendor/reveal/plugin/search.js"></script>
-<script src="vendor/reveal/plugin/zoom.js"></script>
-<script src="vendor/chartjs/chart.umd.min.js"></script>
-<script src="js/source-viewer.js"></script>
-<script src="js/deck.js"></script>
+<script src="js/abenteuer.js"></script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+/* Aussehen des Weinabenteuers. Baut auf theme.css auf. */
+@font-face { font-family: 'Caprasimo'; src: url('../vendor/fonts/caprasimo.ttf') format('truetype'); font-display: block; }
+
+:root {
+  --nacht: #123a3f; --tief: #17301f; --lime: #d5e04d; --pfirsich: #ff9a76;
+  --hell: #f0f5d2; --keller: #4a2140; --meer: #0a5f6a; --tod: #d8412f; --gold: #f2c230;
+}
+.lager { position: absolute; }
+.beere { fill: var(--beere, #e3c94a); }
+.fuellung { opacity: var(--voll, 1); }
+.leer { --voll: 0; }
+
+.reveal { font-size: 26px; line-height: 1.42; }
+.reveal .slides section:not(.stack) { padding: 0; overflow: hidden; background: var(--grund); color: var(--schrift); }
+.reveal h1, .reveal h2 { font-family: 'Caprasimo', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.reveal h2 { font-size: 46px; margin-bottom: 20px; }
+.reveal p { max-width: none; }
+
+.nacht  { --grund: var(--nacht);  --schrift: #f3f7e4; --taste: var(--lime); --tschrift: var(--tief); }
+.lese   { --grund: var(--hell);   --schrift: var(--tief); --taste: #1f5134; --tschrift: #f3f7e4; }
+.keller { --grund: var(--keller); --schrift: #fbeedd; --taste: var(--pfirsich); --tschrift: #2b1328; }
+.tod    { --grund: var(--tod);    --schrift: #fff7e6; --taste: #fff7e6; --tschrift: #7a1f18; }
+.deckel { --grund: #ffc48a;       --schrift: var(--tief); --taste: #1f5134; --tschrift: #f3f7e4; }
+
+/* Bild links, Text rechts mit geschwungener Kante */
+.bild { position: absolute; left: 0; top: 0; width: 660px; height: 720px; }
+.text {
+  position: absolute; left: 570px; top: 0; width: 710px; height: 720px; padding: 56px 48px 40px 92px;
+  background: var(--grund); display: flex; flex-direction: column;
+  clip-path: path('M46 0C0 130 84 250 40 390S66 610 22 720H710V0Z');
+}
+/* Entscheidungen */
+.reveal nav { margin-top: auto; padding-top: 16px; display: grid; gap: 11px; }
+.reveal nav a {
+  display: flex; align-items: center; gap: 16px; min-height: 62px; padding: 9px 18px; border-radius: 10px;
+  background: var(--taste); color: var(--tschrift); text-decoration: none; font-weight: 650; font-size: 23px; line-height: 1.2;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s;
+}
+.reveal nav a:hover, .reveal nav a:focus-visible { background: var(--taste); color: var(--tschrift); transform: translateX(-10px); box-shadow: 10px 0 0 var(--pfirsich); outline: none; }
+.reveal nav .bst { font: 400 34px/1 'Caprasimo', serif; min-width: 28px; }
+.present nav a { animation: herein .45s cubic-bezier(.2,.8,.2,1) both; }
+.present nav a:nth-child(1) { animation-delay: .5s } .present nav a:nth-child(2) { animation-delay: .65s } .present nav a:nth-child(3) { animation-delay: .8s }
+@keyframes herein { from { opacity: 0; transform: translateY(40px); } }
+.gewaehlt { box-shadow: 0 0 0 6px var(--pfirsich) !important; }
+
+/* Tode: gespiegelt, mit großem „Ende“ */
+.tod .bild { left: 640px; width: 640px; }
+.tod .text { left: 0; width: 720px; padding: 56px 100px 40px 64px; clip-path: path('M0 0H680C730 130 640 260 684 390S650 610 700 720H0Z'); }
+.tod .ende { font: 400 100px/1 'Caprasimo', serif; margin: 0 0 14px -4px; }
+.tod h2 { font-size: 38px; margin-bottom: 16px; }
+.present .ende { animation: stempel .5s cubic-bezier(.2,1.4,.4,1) both .15s; transform-origin: 20% 60%; }
+@keyframes stempel { from { opacity: 0; transform: scale(2.6) rotate(-9deg); } }
+
+/* Titel */
+.voll { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deckel > :not(svg) { position: relative; margin-left: 64px; }
+.reveal .deckel h1 { font-size: 104px; margin-top: 64px; width: 700px; }
+.reveal .deckel .klappe { width: 520px; margin-top: 24px; font-size: 30px; font-weight: 550; }
+.reveal .deckel nav { width: 330px; margin: 40px 0 0 64px; padding: 0; }
+
+/* Quiz */
+.reveal .quiz { padding: 48px 64px 40px !important; }
+.quiz .hinweis { font-size: 23px; }
+.reveal .quiz h2 { font-size: 50px; margin: 12px 0 24px; max-width: 1100px; }
+.antworten { display: grid; gap: 12px; width: 720px; }
+.antworten button {
+  display: flex; align-items: center; gap: 18px; min-height: 70px; padding: 8px 22px; border: 0; border-radius: 10px; cursor: pointer;
+  background: #1f5134; color: #f3f7e4; font: 650 28px/1.2 'Hanken Grotesk', sans-serif; text-align: left; transition: background .2s, opacity .2s;
+}
+.antworten button:hover, .antworten button:focus-visible { background: #2f6e3c; outline: none; }
+.antworten .bst { font: 400 36px/1 'Caprasimo', serif; min-width: 30px; }
+.geloest .antworten button { opacity: .35; cursor: default; }
+.geloest .antworten .richtig { opacity: 1; background: var(--gold); color: var(--tief); }
+.geloest .antworten .falsch { opacity: 1; background: var(--tod); }
+#quiz3.geloest .antworten { display: none; }
+#quiz3 .erklaerung { font-size: 32px; }
+.quiz .erklaerung { width: 720px; margin-top: 20px; opacity: 0; transition: opacity .3s; }
+.quiz nav { width: 420px; visibility: hidden; }
+.quiz.geloest .erklaerung { opacity: 1; } .quiz.geloest nav { visibility: visible; }
+.quiz .fragender { position: absolute; right: 40px; bottom: 0; width: 400px; height: 425px; }
+
+/* Steckbrief */
+.brief .bild { width: 440px; }
+.rechts { position: absolute; left: 500px; right: 56px; top: 0; bottom: 0; padding: 40px 0 32px; display: flex; flex-direction: column; }
+.reveal .brief table { font-size: 21px; }
+.reveal .brief th, .reveal .brief td { padding: 8px 12px 8px 0; border-color: #2f6066; }
+.reveal .brief th { width: 130px; color: var(--lime); }
+
+/* Bedienleiste */
+.leiste { position: absolute; left: 14px; bottom: 12px; z-index: 40; display: flex; gap: 8px; align-items: center; }
+.leiste button { width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 10px; background: #0b2529cc; color: #fff; cursor: pointer; }
+.leiste button:hover, .leiste button:focus-visible { background: var(--lime); color: var(--tief); outline: none; }
+.leiste svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.leiste .aus { opacity: .5; }
+.leiste.rechts-unten { left: auto; right: 14px; }
+.leiste [hidden] { display: none; }
+
+/* Bewegung im Bild */
+svg .atmen, svg .tucker, svg .funkel { transform-box: fill-box; transform-origin: 50% 100%; }
+.atmen { animation: atmen 3.4s ease-in-out infinite; } @keyframes atmen { 50% { transform: scale(1.012, .988) } }
+.tucker { animation: tucker .3s linear infinite; } @keyframes tucker { 50% { transform: translateY(-3px) } }
+svg .funkel { transform-origin: 50% 50%; animation: funkel 2.6s ease-out infinite; } @keyframes funkel { from { transform: scale(.1); opacity: 1 } to { transform: scale(1.2); opacity: 0 } }
+.spaeter .funkel { animation-delay: -1.3s; }
+.flacker { animation: flacker 4s linear infinite; } @keyframes flacker { 46%,54% { opacity: .85 } 50% { opacity: .6 } }
+.lid { opacity: 0; animation: lid 4.2s steps(1) infinite; } @keyframes lid { 94% { opacity: 1 } 98% { opacity: 0 } }
+.reveal .slides section:not(.present) * { animation-play-state: paused; }
